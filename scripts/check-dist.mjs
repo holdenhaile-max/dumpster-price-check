@@ -120,6 +120,7 @@ for (const rel of required) {
     ["Nov 25, 2026", "2026-11-25"],
     ["Nov 26, 2026", "2026-11-26"],
     ["Nov 28, 2026", "2026-11-28"],
+    ["Nov 29, 2026", "2026-11-29"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -195,7 +196,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-11-26"',
-  'datetime="2026-11-25"',
+  'datetime="2026-11-29"',
   'datetime="2026-11-28"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
@@ -204,13 +205,22 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
   problems.push("What can go in page is missing its own nav link");
 }
 
-for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal", "waste-falcon"]) {
+for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
+  if (!html.includes('datetime="2026-11-29"')) {
+    problems.push(`${id} is missing the Nov 29 checked date`);
+  }
+  if (html.includes("2026-11-26") || html.includes("2026-11-20")) {
+    problems.push(`${id} still shows an old checked date`);
+  }
+}
+{
+  const html = must(path.join("companies", "waste-falcon", "index.html"));
   if (!html.includes('datetime="2026-11-26"')) {
-    problems.push(`${id} is missing the Nov 26 checked date`);
+    problems.push("waste-falcon is missing the Nov 26 checked date");
   }
   if (html.includes("2026-11-20")) {
-    problems.push(`${id} still shows the old checked date`);
+    problems.push("waste-falcon still shows the old checked date");
   }
 }
 
@@ -229,8 +239,11 @@ for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
 {
   const id = "texas-disposal-systems";
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-25"')) {
-    problems.push(`${id} is missing the Nov 25 checked date`);
+  if (!html.includes('datetime="2026-11-29"')) {
+    problems.push(`${id} is missing the Nov 29 checked date`);
+  }
+  if (html.includes("2026-11-25")) {
+    problems.push(`${id} still shows the Nov 25 checked date`);
   }
   if (html.includes("2026-11-22") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -372,6 +385,9 @@ if (!sitemap.includes("/guides/where-to-put-a-dumpster-college-station-bryan/"))
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
+if (!sitemap.includes("/cities/navasota/")) {
+  problems.push("Sitemap is missing the Navasota city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -390,6 +406,29 @@ for (const phrase of [
 if (iolaHtml.includes("\u2014") || iolaHtml.includes("\u2013")) {
   problems.push("Iola page contains a dash that is not a hyphen");
 }
+const navasotaHtml = must(path.join("cities", "navasota", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Navasota",
+  "$380",
+  "$420",
+  "$60 per ton",
+  "Call for quote",
+  "Only 1 Rentals",
+  "4 tons included",
+  "14 days",
+  "select areas",
+  "Nov 29, 2026",
+  "Nov 28, 2026",
+  "Nov 27, 2026",
+]) {
+  if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
+}
+if (navasotaHtml.includes("\u2014") || navasotaHtml.includes("\u2013")) {
+  problems.push("Navasota page contains a dash that is not a hyphen");
+}
+if (navasotaHtml.includes("Aggieland Dumpster Rentals</a>") || navasotaHtml.includes("Rocking H Dumpsters</a>")) {
+  problems.push("Navasota page lists a company that does not name the city");
+}
 
 const projectHtml = must(projectSize);
 for (const phrase of [
@@ -402,7 +441,7 @@ for (const phrase of [
   "$42 per ton",
   "Call for quote",
   "does not guess",
-  'datetime="2026-11-25"',
+  'datetime="2026-11-29"',
 ]) {
   if (!projectHtml.includes(phrase)) problems.push(`Project size page is missing ${phrase}`);
 }
