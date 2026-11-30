@@ -66,14 +66,14 @@ for (const rel of required) {
     problems.push(`${rel} contains a dash that is not a hyphen`);
   }
   if (rel === weekend) {
-    if (!html.includes("Nov 26, 2026") || !html.includes('datetime="2026-11-26"')) {
-      problems.push(`${rel} is missing the Nov 26 checked date`);
+    if (!html.includes("Nov 30, 2026") || !html.includes('datetime="2026-11-30"')) {
+      problems.push(`${rel} is missing the Nov 30 checked date`);
     }
     continue;
   }
   if (rel === week) {
-    if (!html.includes("Nov 26, 2026") || !html.includes('datetime="2026-11-26"')) {
-      problems.push(`${rel} is missing the Nov 26 checked date`);
+    if (!html.includes("Nov 30, 2026") || !html.includes('datetime="2026-11-30"')) {
+      problems.push(`${rel} is missing the Nov 30 checked date`);
     }
     if (!html.includes("Nov 28, 2026") || !html.includes('datetime="2026-11-28"')) {
       problems.push(`${rel} is missing the Nov 28 checked date`);
@@ -103,7 +103,7 @@ for (const rel of required) {
       "979 Junk Removal",
       "Call for quote",
       'datetime="2026-11-22"',
-      'datetime="2026-11-26"',
+      'datetime="2026-11-30"',
     ]) {
       if (!html.includes(phrase)) problems.push(`Dumpster vs junk removal page is missing ${phrase}`);
     }
@@ -121,6 +121,7 @@ for (const rel of required) {
     ["Nov 26, 2026", "2026-11-26"],
     ["Nov 28, 2026", "2026-11-28"],
     ["Nov 29, 2026", "2026-11-29"],
+    ["Nov 30, 2026", "2026-11-30"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -195,7 +196,7 @@ for (const phrase of [
   "appliances with Freon removed",
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
-  'datetime="2026-11-26"',
+  'datetime="2026-11-30"',
   'datetime="2026-11-29"',
   'datetime="2026-11-28"',
 ]) {
@@ -216,11 +217,11 @@ for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
 }
 {
   const html = must(path.join("companies", "waste-falcon", "index.html"));
-  if (!html.includes('datetime="2026-11-26"')) {
-    problems.push("waste-falcon is missing the Nov 26 checked date");
+  if (!html.includes('datetime="2026-11-30"')) {
+    problems.push("waste-falcon is missing the Nov 30 checked date");
   }
-  if (html.includes("2026-11-20")) {
-    problems.push("waste-falcon still shows the old checked date");
+  if (html.includes("2026-11-26") || html.includes("2026-11-20")) {
+    problems.push("waste-falcon still shows an old checked date");
   }
 }
 
@@ -322,9 +323,12 @@ for (const phrase of [
   "$5 per day to extend rental",
   "Fuel surcharge",
   "979-398-2755",
-  'datetime="2026-11-26"',
+  'datetime="2026-11-30"',
 ]) {
   if (!rocking.includes(phrase)) problems.push(`Rocking H page is missing ${phrase}`);
+}
+if (rocking.includes("2026-11-26")) {
+  problems.push("rocking-h-dumpsters still shows the Nov 26 checked date");
 }
 for (const city of ["bryan", "college-station"]) {
   const html = must(path.join("cities", city, "index.html"));
@@ -349,7 +353,7 @@ for (const phrase of [
   "does not guess",
   "Included tons are not listed",
   "8,000 lbs",
-  'datetime="2026-11-26"',
+  'datetime="2026-11-30"',
 ]) {
   if (!tonsHtml.includes(phrase)) problems.push(`Ton fee page is missing ${phrase}`);
 }
@@ -398,7 +402,7 @@ for (const phrase of [
   "Call for quote",
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
-  "Nov 26, 2026",
+  "Nov 30, 2026",
   "Nov 28, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
@@ -464,7 +468,7 @@ for (const phrase of [
   "no checked rental price",
   "979-775-7171",
   "979-321-4123",
-  'datetime="2026-11-26"',
+  'datetime="2026-11-30"',
   '"2026-11-27"',
 ]) {
   if (!placementHtml.includes(phrase)) problems.push(`Placement page is missing ${phrase}`);
