@@ -36,7 +36,7 @@ const perTon = new Set([50, 60, 42]);
 const recheckedOnNov26 = new Set();
 const recheckedOnNov30 = new Set(["waste-falcon", "rocking-h-dumpsters"]);
 const recheckedOnNov24 = new Set();
-const recheckedOnNov27 = new Set(["cti-response", "pronto-services"]);
+const recheckedOnDec1 = new Set(["cti-response", "pronto-services"]);
 const recheckedOnNov25 = new Set();
 const recheckedOnNov28 = new Set([
   "bin-there-dump-that-aggieland",
@@ -65,7 +65,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnNov24.has(company.id)) expectedChecked = "2026-11-24";
     if (recheckedOnNov25.has(company.id)) expectedChecked = "2026-11-25";
     if (recheckedOnNov26.has(company.id)) expectedChecked = "2026-11-26";
-    if (recheckedOnNov27.has(company.id)) expectedChecked = "2026-11-27";
+    if (recheckedOnDec1.has(company.id)) expectedChecked = "2026-12-01";
     if (recheckedOnNov28.has(company.id)) expectedChecked = "2026-11-28";
     if (recheckedOnNov29.has(company.id)) expectedChecked = "2026-11-29";
     if (recheckedOnNov30.has(company.id)) expectedChecked = "2026-11-30";
@@ -193,13 +193,13 @@ test("the Nov 28 recheck kept call-for-quote prices and moved the date", () => {
       assert.equal(offer.extraDay, null);
     }
   }
-  for (const id of recheckedOnNov27) {
+  for (const id of recheckedOnDec1) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-11-27");
+    assert.equal(company.data.checked, "2026-12-01");
     for (const offer of company.data.offers) {
       assert.equal(offer.price, null);
       assert.equal(offer.status, "quote");
-      assert.equal(offer.checked, "2026-11-27");
+      assert.equal(offer.checked, "2026-12-01");
       assert.equal(offer.perTon, null);
       assert.equal(offer.extraDay, null);
     }
@@ -401,7 +401,7 @@ test("the dumpster vs junk removal guide uses published prices and is linked", a
   const names = haulers.map((hauler) => hauler.name).sort();
   assert.deepEqual(names, ["979 Junk Removal", "ME3 Junk Solutions"]);
   for (const hauler of haulers) {
-    const expectedChecked = hauler.name === "ME3 Junk Solutions" ? "2026-11-30" : "2026-11-22";
+    const expectedChecked = hauler.name === "ME3 Junk Solutions" ? "2026-11-30" : "2026-12-01";
     assert.equal(hauler.checked, expectedChecked);
     for (const item of hauler.items) {
       assert.match(item.sourceUrl, /^https:\/\//);
@@ -413,6 +413,25 @@ test("the dumpster vs junk removal guide uses published prices and is linked", a
     .find((hauler) => hauler.name === "ME3 Junk Solutions")
     .items.find((item) => item.amount === 900);
   assert.equal(target.priceText, "About $900");
+  const junk = haulers.find((hauler) => hauler.name === "979 Junk Removal");
+  const byLabel = Object.fromEntries(junk.items.map((item) => [item.label, item]));
+  assert.equal(byLabel["Small chair"].priceText, "$20 to $30");
+  assert.equal(byLabel["Small chair"].sourceUrl, "https://www.979junkremoval.com/");
+  assert.equal(byLabel["Minimum charge"].amount, 50);
+  assert.equal(byLabel["Minimum charge"].priceText, null);
+  assert.equal(byLabel["Minimum charge"].sourceUrl, "https://www.979junkremoval.com/pricing");
+  assert.equal(byLabel["TV"].priceText, "$25 to $50");
+  assert.equal(byLabel["Small table"].priceText, "$30 to $50");
+  assert.equal(byLabel["Dining table"].priceText, "$50 to $75");
+  assert.equal(byLabel["Desk"].priceText, "$40 to $60");
+  assert.equal(byLabel["Bookshelf"].priceText, "$25 to $45");
+  assert.equal(byLabel["Dishwasher"].priceText, "$40 to $60");
+  assert.equal(byLabel["Grill"].priceText, "$40 to $60");
+  assert.equal(byLabel["Lawn mower"].priceText, "$40 to $60");
+  assert.equal(byLabel["Exercise equipment"].priceText, "$40 to $100");
+  assert.equal(byLabel["Large pile of branches"].priceText, "$50 to $150");
+  assert.match(guide, /\$50 minimum charge/);
+  assert.match(guide, /https:\/\/www\.979junkremoval\.com\/pricing/);
 });
 
 test("missing prices sort last and call for quote does not look like a dollar amount", () => {
@@ -698,7 +717,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Nov 29, 2026/);
-  assert.match(city.summary, /Nov 27, 2026/);
+  assert.match(city.summary, /Dec 1, 2026/);
   assert.match(city.summary, /Nov 28, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([

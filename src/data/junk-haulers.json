@@ -113,7 +113,7 @@
   {
     "name": "979 Junk Removal",
     "phone": "979-402-0707",
-    "checked": "2026-11-22",
+    "checked": "2026-12-01",
     "items": [
       {
         "label": "Small bag or box of junk",
@@ -282,6 +282,94 @@
         "detail": "Service card.",
         "sourceUrl": "https://www.979junkremoval.com/",
         "sourceLabel": "979 Junk Removal"
+      },
+      {
+        "label": "Minimum charge",
+        "amount": 50,
+        "priceText": null,
+        "detail": "The pricing page prints a $50 minimum charge. It says a multi-item total usually comes in under the sum of the separate prices.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Small table",
+        "amount": 30,
+        "priceText": "$30 to $50",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Dining table",
+        "amount": 50,
+        "priceText": "$50 to $75",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Desk",
+        "amount": 40,
+        "priceText": "$40 to $60",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Bookshelf",
+        "amount": 25,
+        "priceText": "$25 to $45",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "TV",
+        "amount": 25,
+        "priceText": "$25 to $50",
+        "detail": "Published range on the pricing page. The homepage service card still says TV and electronics from $25.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Dishwasher",
+        "amount": 40,
+        "priceText": "$40 to $60",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Grill",
+        "amount": 40,
+        "priceText": "$40 to $60",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Lawn mower",
+        "amount": 40,
+        "priceText": "$40 to $60",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Exercise equipment",
+        "amount": 40,
+        "priceText": "$40 to $100",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
+      },
+      {
+        "label": "Large pile of branches",
+        "amount": 50,
+        "priceText": "$50 to $150",
+        "detail": "Published range on the pricing page. The page says the quoted price is what you pay.",
+        "sourceUrl": "https://www.979junkremoval.com/pricing",
+        "sourceLabel": "979 Junk Removal pricing"
       }
     ]
   }

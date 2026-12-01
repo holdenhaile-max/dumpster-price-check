@@ -102,7 +102,7 @@ for (const rel of required) {
       "ME3 Junk Solutions",
       "979 Junk Removal",
       "Call for quote",
-      'datetime="2026-11-22"',
+      'datetime="2026-12-01"',
       'datetime="2026-11-30"',
     ]) {
       if (!html.includes(phrase)) problems.push(`Dumpster vs junk removal page is missing ${phrase}`);
@@ -282,8 +282,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["cti-response", "pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-27"')) {
-    problems.push(`${id} is missing the Nov 27 checked date`);
+  if (!html.includes('datetime="2026-12-01"')) {
+    problems.push(`${id} is missing the Dec 1 checked date`);
+  }
+  if (html.includes("2026-11-27")) {
+    problems.push(`${id} still shows the Nov 27 checked date`);
   }
   if (html.includes("2026-11-24") || html.includes("2026-11-21") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -423,7 +426,7 @@ for (const phrase of [
   "select areas",
   "Nov 29, 2026",
   "Nov 28, 2026",
-  "Nov 27, 2026",
+  "Dec 1, 2026",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
 }
