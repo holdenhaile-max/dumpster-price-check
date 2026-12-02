@@ -75,8 +75,8 @@ for (const rel of required) {
     if (!html.includes("Nov 30, 2026") || !html.includes('datetime="2026-11-30"')) {
       problems.push(`${rel} is missing the Nov 30 checked date`);
     }
-    if (!html.includes("Nov 28, 2026") || !html.includes('datetime="2026-11-28"')) {
-      problems.push(`${rel} is missing the Nov 28 checked date`);
+    if (!html.includes("Dec 2, 2026") || !html.includes('datetime="2026-12-02"')) {
+      problems.push(`${rel} is missing the Dec 2 checked date`);
     }
     continue;
   }
@@ -174,7 +174,7 @@ for (const phrase of [
   "4 tons limit",
   "7 days, typical",
   "Not listed",
-  'datetime="2026-11-28"',
+  'datetime="2026-12-02"',
 ]) {
   if (!includedHtml.includes(phrase)) problems.push(`What's included page is missing ${phrase}`);
 }
@@ -198,7 +198,7 @@ for (const phrase of [
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-11-30"',
   'datetime="2026-11-29"',
-  'datetime="2026-11-28"',
+  'datetime="2026-12-02"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
 }
@@ -227,8 +227,8 @@ for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
 
 for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-28"')) {
-    problems.push(`${id} is missing the Nov 28 checked date`);
+  if (!html.includes('datetime="2026-12-02"')) {
+    problems.push(`${id} is missing the Dec 2 checked date`);
   }
   if (html.includes("2026-11-25") || html.includes("2026-11-22") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -236,6 +236,10 @@ for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
   if (!html.includes("Call for quote")) {
     problems.push(`${id} no longer shows Call for quote`);
   }
+}
+const tcwPage = must(path.join("companies", "texas-commercial-waste", "index.html"));
+for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
+  if (!tcwPage.includes(phrase)) problems.push(`Texas Commercial Waste page is missing ${phrase}`);
 }
 {
   const id = "texas-disposal-systems";
@@ -270,8 +274,8 @@ if (/\bft\b|feet|foot/i.test(tdsPage.match(/22L x 8W x 3\.5H[\s\S]{0,80}/)?.[0] 
 
 for (const id of ["bin-there-dump-that-aggieland"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-28"')) {
-    problems.push(`${id} is missing the Nov 28 checked date`);
+  if (!html.includes('datetime="2026-12-02"')) {
+    problems.push(`${id} is missing the Dec 2 checked date`);
   }
   if (html.includes("2026-11-24") || html.includes("2026-11-21") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -406,7 +410,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
   "Nov 30, 2026",
-  "Nov 28, 2026",
+  "Dec 2, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -425,8 +429,9 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Nov 29, 2026",
-  "Nov 28, 2026",
+  "Dec 2, 2026",
   "Dec 1, 2026",
+  "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
 }

@@ -38,7 +38,8 @@ const recheckedOnNov30 = new Set(["waste-falcon", "rocking-h-dumpsters"]);
 const recheckedOnNov24 = new Set();
 const recheckedOnDec1 = new Set(["cti-response", "pronto-services"]);
 const recheckedOnNov25 = new Set();
-const recheckedOnNov28 = new Set([
+const recheckedOnNov28 = new Set();
+const recheckedOnDec2 = new Set([
   "bin-there-dump-that-aggieland",
   "bvr-waste-and-recycling",
   "texas-commercial-waste",
@@ -59,7 +60,7 @@ test("excluded companies are not in the price files", () => {
 
 test("every published dollar amount is one of the checked prices", () => {
   const offers = companies.flatMap((company) => company.data.offers);
-  assert.equal(offers.length, 37);
+  assert.equal(offers.length, 39);
   for (const company of companies) {
     let expectedChecked = "2026-11-19";
     if (recheckedOnNov24.has(company.id)) expectedChecked = "2026-11-24";
@@ -67,6 +68,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnNov26.has(company.id)) expectedChecked = "2026-11-26";
     if (recheckedOnDec1.has(company.id)) expectedChecked = "2026-12-01";
     if (recheckedOnNov28.has(company.id)) expectedChecked = "2026-11-28";
+    if (recheckedOnDec2.has(company.id)) expectedChecked = "2026-12-02";
     if (recheckedOnNov29.has(company.id)) expectedChecked = "2026-11-29";
     if (recheckedOnNov30.has(company.id)) expectedChecked = "2026-11-30";
     assert.equal(company.data.checked, expectedChecked);
@@ -181,18 +183,27 @@ test("the 1-3 day guide is linked and uses only those published short prices", a
   assert.match(footer, /\/guides\/1-3-day-weekend-dumpster-prices/);
 });
 
-test("the Nov 28 recheck kept call-for-quote prices and moved the date", () => {
-  for (const id of recheckedOnNov28) {
+test("the Dec 2 recheck kept call-for-quote prices and moved the date", () => {
+  for (const id of recheckedOnDec2) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-11-28");
+    assert.equal(company.data.checked, "2026-12-02");
     for (const offer of company.data.offers) {
       assert.equal(offer.price, null);
       assert.equal(offer.status, "quote");
-      assert.equal(offer.checked, "2026-11-28");
+      assert.equal(offer.checked, "2026-12-02");
       assert.equal(offer.perTon, null);
       assert.equal(offer.extraDay, null);
     }
   }
+  const tcw = companies.find((company) => company.id === "texas-commercial-waste");
+  assert.deepEqual(
+    tcw.data.offers.map((offer) => [offer.id, offer.sizeYards, offer.price, offer.status]),
+    [
+      ["20-yard", 20, null, "quote"],
+      ["30-yard", 30, null, "quote"],
+      ["40-yard", 40, null, "quote"],
+    ],
+  );
   for (const id of recheckedOnDec1) {
     const company = companies.find((item) => item.id === id);
     assert.equal(company.data.checked, "2026-12-01");
@@ -553,7 +564,8 @@ test("the project size guide is linked and does not invent a project price", asy
   assert.match(guide, /\$425/);
   assert.match(guide, /\$42 per ton/);
   assert.match(guide, /does not guess/);
-  assert.match(guide, /updated: "2026-11-26"/);
+  assert.match(guide, /updated: "2026-12-02"/);
+  assert.match(guide, /20, 30, and 40 cubic yard/);
   const allowed = new Set([8, 42, 45, 60, 295, 300, 350, 365, 380, 395, 400, 420, 425, 450, 475, 495, 595]);
   for (const match of guide.matchAll(/\$(\d+)/g)) {
     assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
@@ -645,7 +657,7 @@ test("Iola lists only companies whose own pages name the town", async () => {
   assert.equal(city.order, 3);
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /Nov 30, 2026/);
-  assert.match(city.summary, /Nov 28, 2026/);
+  assert.match(city.summary, /Dec 2, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -718,13 +730,14 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Nov 29, 2026/);
   assert.match(city.summary, /Dec 1, 2026/);
-  assert.match(city.summary, /Nov 28, 2026/);
+  assert.match(city.summary, /Dec 2, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
     "texas-disposal-systems",
     "cti-response",
     "bin-there-dump-that-aggieland",
+    "bvr-waste-and-recycling",
     "texas-commercial-waste",
     "only-1-rentals",
   ]);
