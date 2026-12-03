@@ -208,10 +208,10 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
 
 for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-29"')) {
-    problems.push(`${id} is missing the Nov 29 checked date`);
+  if (!html.includes('datetime="2026-12-03"')) {
+    problems.push(`${id} is missing the Dec 3 checked date`);
   }
-  if (html.includes("2026-11-26") || html.includes("2026-11-20")) {
+  if (html.includes("2026-11-29") || html.includes("2026-11-26") || html.includes("2026-11-20")) {
     problems.push(`${id} still shows an old checked date`);
   }
 }
@@ -300,8 +300,11 @@ for (const id of ["cti-response", "pronto-services"]) {
   }
 }
 const bcsPage = must(path.join("companies", "bcs-junk-removal", "index.html"));
-if (!bcsPage.includes("Nov 27, 2026")) {
-  problems.push("BCS junk removal summary is missing Nov 27, 2026");
+if (!bcsPage.includes("Dec 3, 2026")) {
+  problems.push("BCS junk removal summary is missing Dec 3, 2026");
+}
+if (bcsPage.includes("Nov 27, 2026")) {
+  problems.push("BCS junk removal summary still says Nov 27, 2026");
 }
 if (bcsPage.includes("Nov 23, 2026") || bcsPage.includes('datetime="2026-11-23"')) {
   problems.push("BCS junk removal summary still says Nov 23, 2026");
@@ -399,6 +402,9 @@ if (!sitemap.includes("/cities/iola/")) {
 if (!sitemap.includes("/cities/navasota/")) {
   problems.push("Sitemap is missing the Navasota city page");
 }
+if (!sitemap.includes("/cities/caldwell/")) {
+  problems.push("Sitemap is missing the Caldwell city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -440,6 +446,35 @@ if (navasotaHtml.includes("\u2014") || navasotaHtml.includes("\u2013")) {
 }
 if (navasotaHtml.includes("Aggieland Dumpster Rentals</a>") || navasotaHtml.includes("Rocking H Dumpsters</a>")) {
   problems.push("Navasota page lists a company that does not name the city");
+}
+const caldwellHtml = must(path.join("cities", "caldwell", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Caldwell",
+  "$380",
+  "$420",
+  "$60 per ton",
+  "Call for quote",
+  "select areas",
+  "Dec 3, 2026",
+  "Nov 29, 2026",
+  "Dec 1, 2026",
+  "Dec 2, 2026",
+  "Texas Commercial Waste",
+  "CTI Response",
+]) {
+  if (!caldwellHtml.includes(phrase)) problems.push(`Caldwell page is missing ${phrase}`);
+}
+if (caldwellHtml.includes("\u2014") || caldwellHtml.includes("\u2013")) {
+  problems.push("Caldwell page contains a dash that is not a hyphen");
+}
+if (
+  caldwellHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  caldwellHtml.includes("Rocking H Dumpsters</a>") ||
+  caldwellHtml.includes("Waste Falcon</a>") ||
+  caldwellHtml.includes("BVR Waste and Recycling</a>") ||
+  caldwellHtml.includes("Only 1 Rentals</a>")
+) {
+  problems.push("Caldwell page lists a company that does not name the city");
 }
 
 const projectHtml = must(projectSize);
