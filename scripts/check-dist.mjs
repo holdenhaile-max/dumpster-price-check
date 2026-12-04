@@ -40,11 +40,13 @@ const materials = path.join("guides", "what-can-you-put-in-a-dumpster", "index.h
 const tons = path.join("guides", "what-extra-tons-cost", "index.html");
 const projectSize = path.join("guides", "what-size-dumpster-for-a-roof-remodel-or-cleanout", "index.html");
 const placement = path.join("guides", "where-to-put-a-dumpster-college-station-bryan", "index.html");
+const largeSizes = path.join("guides", "30-vs-40-yard-dumpsters", "index.html");
 const required = [
   "index.html",
   path.join("cities", "college-station", "index.html"),
   path.join("cities", "bryan", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
+  largeSizes,
   week,
   weekend,
   included,
@@ -66,14 +68,14 @@ for (const rel of required) {
     problems.push(`${rel} contains a dash that is not a hyphen`);
   }
   if (rel === weekend) {
-    if (!html.includes("Nov 30, 2026") || !html.includes('datetime="2026-11-30"')) {
-      problems.push(`${rel} is missing the Nov 30 checked date`);
+    if (!html.includes("Dec 4, 2026") || !html.includes('datetime="2026-12-04"')) {
+      problems.push(`${rel} is missing the Dec 4 checked date`);
     }
     continue;
   }
   if (rel === week) {
-    if (!html.includes("Nov 30, 2026") || !html.includes('datetime="2026-11-30"')) {
-      problems.push(`${rel} is missing the Nov 30 checked date`);
+    if (!html.includes("Dec 4, 2026") || !html.includes('datetime="2026-12-04"')) {
+      problems.push(`${rel} is missing the Dec 4 checked date`);
     }
     if (!html.includes("Dec 2, 2026") || !html.includes('datetime="2026-12-02"')) {
       problems.push(`${rel} is missing the Dec 2 checked date`);
@@ -122,6 +124,10 @@ for (const rel of required) {
     ["Nov 28, 2026", "2026-11-28"],
     ["Nov 29, 2026", "2026-11-29"],
     ["Nov 30, 2026", "2026-11-30"],
+    ["Dec 1, 2026", "2026-12-01"],
+    ["Dec 2, 2026", "2026-12-02"],
+    ["Dec 3, 2026", "2026-12-03"],
+    ["Dec 4, 2026", "2026-12-04"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -144,7 +150,9 @@ const sizes = must(path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.h
 if (!sizes.includes("Exact yard size not stated") && !sizes.includes("does not state an exact yard size")) {
   problems.push("Size page does not say Aggieland's yard size is not exact");
 }
-if (!sizes.includes("12 ft long")) problems.push("Size page is missing the published 10-yard dimensions");
+if (!sizes.includes("does not name which number is length")) {
+  problems.push("Size page is missing the published 10-yard dimensions");
+}
 
 const weekHtml = must(week);
 if (!weekHtml.includes("$42 per ton") || !weekHtml.includes("$45 per ton")) {
@@ -196,8 +204,7 @@ for (const phrase of [
   "appliances with Freon removed",
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
-  'datetime="2026-11-30"',
-  'datetime="2026-11-29"',
+  'datetime="2026-12-04"',
   'datetime="2026-12-02"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
@@ -217,8 +224,11 @@ for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
 }
 {
   const html = must(path.join("companies", "waste-falcon", "index.html"));
-  if (!html.includes('datetime="2026-11-30"')) {
-    problems.push("waste-falcon is missing the Nov 30 checked date");
+  if (!html.includes('datetime="2026-12-04"')) {
+    problems.push("waste-falcon is missing the Dec 4 checked date");
+  }
+  if (html.includes("2026-11-30")) {
+    problems.push("waste-falcon still shows the Nov 30 checked date");
   }
   if (html.includes("2026-11-26") || html.includes("2026-11-20")) {
     problems.push("waste-falcon still shows an old checked date");
@@ -244,8 +254,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
 {
   const id = "texas-disposal-systems";
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-11-29"')) {
-    problems.push(`${id} is missing the Nov 29 checked date`);
+  if (!html.includes('datetime="2026-12-04"')) {
+    problems.push(`${id} is missing the Dec 4 checked date`);
+  }
+  if (html.includes("2026-11-29")) {
+    problems.push(`${id} still shows the Nov 29 checked date`);
   }
   if (html.includes("2026-11-25")) {
     problems.push(`${id} still shows the Nov 25 checked date`);
@@ -333,9 +346,12 @@ for (const phrase of [
   "$5 per day to extend rental",
   "Fuel surcharge",
   "979-398-2755",
-  'datetime="2026-11-30"',
+  'datetime="2026-12-04"',
 ]) {
   if (!rocking.includes(phrase)) problems.push(`Rocking H page is missing ${phrase}`);
+}
+if (rocking.includes("2026-11-30")) {
+  problems.push("rocking-h-dumpsters still shows the Nov 30 checked date");
 }
 if (rocking.includes("2026-11-26")) {
   problems.push("rocking-h-dumpsters still shows the Nov 26 checked date");
@@ -363,7 +379,7 @@ for (const phrase of [
   "does not guess",
   "Included tons are not listed",
   "8,000 lbs",
-  'datetime="2026-11-30"',
+  'datetime="2026-12-04"',
 ]) {
   if (!tonsHtml.includes(phrase)) problems.push(`Ton fee page is missing ${phrase}`);
 }
@@ -396,6 +412,9 @@ if (!sitemap.includes("/guides/what-size-dumpster-for-a-roof-remodel-or-cleanout
 if (!sitemap.includes("/guides/where-to-put-a-dumpster-college-station-bryan/")) {
   problems.push("Sitemap is missing the placement guide");
 }
+if (!sitemap.includes("/guides/30-vs-40-yard-dumpsters/")) {
+  problems.push("Sitemap is missing the 30 vs 40 yard guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -415,7 +434,7 @@ for (const phrase of [
   "Call for quote",
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
-  "Nov 30, 2026",
+  "Dec 4, 2026",
   "Dec 2, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
@@ -434,7 +453,7 @@ for (const phrase of [
   "4 tons included",
   "14 days",
   "select areas",
-  "Nov 29, 2026",
+  "Dec 4, 2026",
   "Dec 2, 2026",
   "Dec 1, 2026",
   "BVR Waste and Recycling",
@@ -456,7 +475,7 @@ for (const phrase of [
   "Call for quote",
   "select areas",
   "Dec 3, 2026",
-  "Nov 29, 2026",
+  "Dec 4, 2026",
   "Dec 1, 2026",
   "Dec 2, 2026",
   "Texas Commercial Waste",
@@ -488,7 +507,7 @@ for (const phrase of [
   "$42 per ton",
   "Call for quote",
   "does not guess",
-  'datetime="2026-11-29"',
+  'datetime="2026-12-04"',
 ]) {
   if (!projectHtml.includes(phrase)) problems.push(`Project size page is missing ${phrase}`);
 }
@@ -511,13 +530,35 @@ for (const phrase of [
   "no checked rental price",
   "979-775-7171",
   "979-321-4123",
-  'datetime="2026-11-30"',
+  'datetime="2026-12-04"',
   '"2026-11-27"',
 ]) {
   if (!placementHtml.includes(phrase)) problems.push(`Placement page is missing ${phrase}`);
 }
 if (!placementHtml.includes(`${normalized}/guides/where-to-put-a-dumpster-college-station-bryan/`)) {
   problems.push("Placement page is missing its own nav link");
+}
+
+const largeHtml = must(largeSizes);
+for (const phrase of [
+  "30 and 40 yard dumpsters",
+  "$475",
+  "$495",
+  "$595",
+  "$42 per ton",
+  "Call for quote",
+  "does not list a 40-yard",
+  "8,000-12,000 lbs",
+  "12,000-16,000 lbs",
+  'datetime="2026-12-04"',
+]) {
+  if (!largeHtml.includes(phrase)) problems.push(`30 vs 40 page is missing ${phrase}`);
+}
+if (!largeHtml.includes(`${normalized}/guides/30-vs-40-yard-dumpsters/`)) {
+  problems.push("30 vs 40 page is missing its own nav link");
+}
+if (largeHtml.includes("\u2014") || largeHtml.includes("\u2013")) {
+  problems.push("30 vs 40 page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {
