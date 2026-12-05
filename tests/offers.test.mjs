@@ -41,11 +41,15 @@ const recheckedOnDec4 = new Set([
   "waste-falcon",
 ]);
 const recheckedOnNov24 = new Set();
-const recheckedOnDec1 = new Set(["cti-response", "pronto-services"]);
+const recheckedOnDec1 = new Set();
+const recheckedOnDec5 = new Set([
+  "cti-response",
+  "pronto-services",
+  "bin-there-dump-that-aggieland",
+]);
 const recheckedOnNov25 = new Set();
 const recheckedOnNov28 = new Set();
 const recheckedOnDec2 = new Set([
-  "bin-there-dump-that-aggieland",
   "bvr-waste-and-recycling",
   "texas-commercial-waste",
 ]);
@@ -78,6 +82,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnNov30.has(company.id)) expectedChecked = "2026-11-30";
     if (recheckedOnDec3.has(company.id)) expectedChecked = "2026-12-03";
     if (recheckedOnDec4.has(company.id)) expectedChecked = "2026-12-04";
+    if (recheckedOnDec5.has(company.id)) expectedChecked = "2026-12-05";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -212,13 +217,13 @@ test("the Dec 2 recheck kept call-for-quote prices and moved the date", () => {
       ["40-yard", 40, null, "quote"],
     ],
   );
-  for (const id of recheckedOnDec1) {
+  for (const id of recheckedOnDec5) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-12-01");
+    assert.equal(company.data.checked, "2026-12-05");
     for (const offer of company.data.offers) {
       assert.equal(offer.price, null);
       assert.equal(offer.status, "quote");
-      assert.equal(offer.checked, "2026-12-01");
+      assert.equal(offer.checked, "2026-12-05");
       assert.equal(offer.perTon, null);
       assert.equal(offer.extraDay, null);
     }
@@ -744,7 +749,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 3, 2026/);
   assert.match(city.summary, /Dec 4, 2026/);
-  assert.match(city.summary, /Dec 1, 2026/);
+  assert.match(city.summary, /Dec 5, 2026/);
   assert.match(city.summary, /Dec 2, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -868,4 +873,40 @@ test("the 30 vs 40 guide uses only published sizes and prices", async () => {
   assert.match(header, /\/guides\/30-vs-40-yard-dumpsters/);
   assert.match(footer, /\/guides\/30-vs-40-yard-dumpsters/);
   assert.match(cities, /\/guides\/30-vs-40-yard-dumpsters/);
+});
+
+test("the extra day guide adds only published daily fees", async () => {
+  const guide = await readFile(
+    path.resolve("src/content/guides/what-an-extra-day-costs.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  assert.match(guide, /title: What an extra day costs/);
+  assert.match(guide, /rocking-h-dumpsters\/10-yard/);
+  assert.match(guide, /waste-falcon\/30-yard/);
+  assert.match(guide, /\$300, \$305, and \$310/);
+  assert.match(guide, /\$483/);
+  assert.match(guide, /does not add \$8 to \$425/);
+  assert.match(guide, /updated: "2026-12-05"/);
+  assert.match(guide, /Dec 4, 2026/);
+  assert.match(guide, /Dec 5, 2026/);
+  const rows = selectOffers(companies, {
+    only: "rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard,waste-falcon/20-yard,waste-falcon/30-yard",
+    product: "rental",
+  });
+  assert.equal(rows.length, 6);
+  assert.equal(rows.every((row) => row.offer.extraDay != null), true);
+  const allowed = new Set([
+    5, 8, 295, 300, 305, 310, 395, 400, 405, 410, 425, 475, 483, 491, 495, 499, 500, 505, 510,
+    595, 600, 605, 610,
+  ]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/what-an-extra-day-costs/);
+  assert.match(footer, /\/guides\/what-an-extra-day-costs/);
+  assert.match(cities, /\/guides\/what-an-extra-day-costs/);
 });
