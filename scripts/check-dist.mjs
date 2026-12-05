@@ -77,8 +77,8 @@ for (const rel of required) {
     if (!html.includes("Dec 4, 2026") || !html.includes('datetime="2026-12-04"')) {
       problems.push(`${rel} is missing the Dec 4 checked date`);
     }
-    if (!html.includes("Dec 2, 2026") || !html.includes('datetime="2026-12-02"')) {
-      problems.push(`${rel} is missing the Dec 2 checked date`);
+    if (!html.includes("Dec 5, 2026") || !html.includes('datetime="2026-12-05"')) {
+      problems.push(`${rel} is missing the Dec 5 checked date`);
     }
     continue;
   }
@@ -287,8 +287,11 @@ if (/\bft\b|feet|foot/i.test(tdsPage.match(/22L x 8W x 3\.5H[\s\S]{0,80}/)?.[0] 
 
 for (const id of ["bin-there-dump-that-aggieland"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-02"')) {
-    problems.push(`${id} is missing the Dec 2 checked date`);
+  if (!html.includes('datetime="2026-12-05"')) {
+    problems.push(`${id} is missing the Dec 5 checked date`);
+  }
+  if (html.includes("2026-12-02")) {
+    problems.push(`${id} still shows the Dec 2 checked date`);
   }
   if (html.includes("2026-11-24") || html.includes("2026-11-21") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -299,8 +302,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["cti-response", "pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-01"')) {
-    problems.push(`${id} is missing the Dec 1 checked date`);
+  if (!html.includes('datetime="2026-12-05"')) {
+    problems.push(`${id} is missing the Dec 5 checked date`);
+  }
+  if (html.includes("2026-12-01")) {
+    problems.push(`${id} still shows the Dec 1 checked date`);
   }
   if (html.includes("2026-11-27")) {
     problems.push(`${id} still shows the Nov 27 checked date`);
@@ -415,6 +421,9 @@ if (!sitemap.includes("/guides/where-to-put-a-dumpster-college-station-bryan/"))
 if (!sitemap.includes("/guides/30-vs-40-yard-dumpsters/")) {
   problems.push("Sitemap is missing the 30 vs 40 yard guide");
 }
+if (!sitemap.includes("/guides/what-an-extra-day-costs/")) {
+  problems.push("Sitemap is missing the extra day guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -455,7 +464,7 @@ for (const phrase of [
   "select areas",
   "Dec 4, 2026",
   "Dec 2, 2026",
-  "Dec 1, 2026",
+  "Dec 5, 2026",
   "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
@@ -476,7 +485,7 @@ for (const phrase of [
   "select areas",
   "Dec 3, 2026",
   "Dec 4, 2026",
-  "Dec 1, 2026",
+  "Dec 5, 2026",
   "Dec 2, 2026",
   "Texas Commercial Waste",
   "CTI Response",
@@ -559,6 +568,30 @@ if (!largeHtml.includes(`${normalized}/guides/30-vs-40-yard-dumpsters/`)) {
 }
 if (largeHtml.includes("\u2014") || largeHtml.includes("\u2013")) {
   problems.push("30 vs 40 page contains a dash that is not a hyphen");
+}
+
+const extraDay = path.join("guides", "what-an-extra-day-costs", "index.html");
+const extraDayHtml = must(extraDay);
+for (const phrase of [
+  "Rentals with a published extra-day fee",
+  "$5 per day to extend rental",
+  "$8 a day after day 10",
+  "$300, $305, and $310",
+  "$483",
+  "$491",
+  "$499",
+  "does not add $8 to $425",
+  "Dec 4, 2026",
+  "Dec 5, 2026",
+  'datetime="2026-12-04"',
+]) {
+  if (!extraDayHtml.includes(phrase)) problems.push(`Extra day page is missing ${phrase}`);
+}
+if (!extraDayHtml.includes(`${normalized}/guides/what-an-extra-day-costs/`)) {
+  problems.push("Extra day page is missing its own nav link");
+}
+if (extraDayHtml.includes("\u2014") || extraDayHtml.includes("\u2013")) {
+  problems.push("Extra day page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {
