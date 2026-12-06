@@ -128,6 +128,8 @@ for (const rel of required) {
     ["Dec 2, 2026", "2026-12-02"],
     ["Dec 3, 2026", "2026-12-03"],
     ["Dec 4, 2026", "2026-12-04"],
+    ["Dec 5, 2026", "2026-12-05"],
+    ["Dec 6, 2026", "2026-12-06"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -182,7 +184,7 @@ for (const phrase of [
   "4 tons limit",
   "7 days, typical",
   "Not listed",
-  'datetime="2026-12-02"',
+  'datetime="2026-12-06"',
 ]) {
   if (!includedHtml.includes(phrase)) problems.push(`What's included page is missing ${phrase}`);
 }
@@ -205,7 +207,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-12-04"',
-  'datetime="2026-12-02"',
+  'datetime="2026-12-06"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
 }
@@ -213,7 +215,7 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
   problems.push("What can go in page is missing its own nav link");
 }
 
-for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
+for (const id of ["bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
   if (!html.includes('datetime="2026-12-03"')) {
     problems.push(`${id} is missing the Dec 3 checked date`);
@@ -235,10 +237,22 @@ for (const id of ["aggieland-dumpster-rentals", "bcs-junk-removal"]) {
   }
 }
 
+{
+  const html = must(path.join("companies", "aggieland-dumpster-rentals", "index.html"));
+  if (!html.includes('datetime="2026-12-06"')) {
+    problems.push("aggieland-dumpster-rentals is missing the Dec 6 checked date");
+  }
+  if (html.includes('datetime="2026-12-03"')) {
+    problems.push("aggieland-dumpster-rentals still shows the Dec 3 checked date");
+  }
+}
 for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-02"')) {
-    problems.push(`${id} is missing the Dec 2 checked date`);
+  if (!html.includes('datetime="2026-12-06"')) {
+    problems.push(`${id} is missing the Dec 6 checked date`);
+  }
+  if (html.includes('datetime="2026-12-02"')) {
+    problems.push(`${id} still shows the Dec 2 checked date`);
   }
   if (html.includes("2026-11-25") || html.includes("2026-11-22") || html.includes("2026-11-19")) {
     problems.push(`${id} still shows an old checked date`);
@@ -424,6 +438,9 @@ if (!sitemap.includes("/guides/30-vs-40-yard-dumpsters/")) {
 if (!sitemap.includes("/guides/what-an-extra-day-costs/")) {
   problems.push("Sitemap is missing the extra day guide");
 }
+if (!sitemap.includes("/guides/price-per-yard-which-dumpster-size-is-the-best-deal/")) {
+  problems.push("Sitemap is missing the price per yard guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -444,7 +461,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
   "Dec 4, 2026",
-  "Dec 2, 2026",
+  "Dec 6, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -463,7 +480,7 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Dec 4, 2026",
-  "Dec 2, 2026",
+  "Dec 6, 2026",
   "Dec 5, 2026",
   "BVR Waste and Recycling",
 ]) {
@@ -486,7 +503,7 @@ for (const phrase of [
   "Dec 3, 2026",
   "Dec 4, 2026",
   "Dec 5, 2026",
-  "Dec 2, 2026",
+  "Dec 6, 2026",
   "Texas Commercial Waste",
   "CTI Response",
 ]) {
@@ -592,6 +609,29 @@ if (!extraDayHtml.includes(`${normalized}/guides/what-an-extra-day-costs/`)) {
 }
 if (extraDayHtml.includes("\u2014") || extraDayHtml.includes("\u2013")) {
   problems.push("Extra day page contains a dash that is not a hyphen");
+}
+
+const perYard = path.join("guides", "price-per-yard-which-dumpster-size-is-the-best-deal", "index.html");
+const perYardHtml = must(perYard);
+for (const phrase of [
+  "Rentals with a published yard size and a dollar price",
+  "$14.875 per yard",
+  "$29.50 per yard",
+  "$10 per yard",
+  "$21.25 per yard",
+  "one third of a cent is left over",
+  "does not divide those prices by 20",
+  "Dec 6, 2026",
+  "Dec 4, 2026",
+  'datetime="2026-12-04"',
+]) {
+  if (!perYardHtml.includes(phrase)) problems.push(`Price per yard page is missing ${phrase}`);
+}
+if (!perYardHtml.includes(`${normalized}/guides/price-per-yard-which-dumpster-size-is-the-best-deal/`)) {
+  problems.push("Price per yard page is missing its own nav link");
+}
+if (perYardHtml.includes("\u2014") || perYardHtml.includes("\u2013")) {
+  problems.push("Price per yard page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {

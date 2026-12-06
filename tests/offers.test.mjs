@@ -49,15 +49,16 @@ const recheckedOnDec5 = new Set([
 ]);
 const recheckedOnNov25 = new Set();
 const recheckedOnNov28 = new Set();
-const recheckedOnDec2 = new Set([
-  "bvr-waste-and-recycling",
-  "texas-commercial-waste",
-]);
+const recheckedOnDec2 = new Set();
 const recheckedOnNov29 = new Set();
 const recheckedOnDec3 = new Set([
-  "aggieland-dumpster-rentals",
   "bcs-junk-removal",
   "only-1-rentals",
+]);
+const recheckedOnDec6 = new Set([
+  "bvr-waste-and-recycling",
+  "texas-commercial-waste",
+  "aggieland-dumpster-rentals",
 ]);
 
 test("excluded companies are not in the price files", () => {
@@ -83,6 +84,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec3.has(company.id)) expectedChecked = "2026-12-03";
     if (recheckedOnDec4.has(company.id)) expectedChecked = "2026-12-04";
     if (recheckedOnDec5.has(company.id)) expectedChecked = "2026-12-05";
+    if (recheckedOnDec6.has(company.id)) expectedChecked = "2026-12-06";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -670,7 +672,7 @@ test("Iola lists only companies whose own pages name the town", async () => {
   assert.equal(city.order, 3);
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /Dec 4, 2026/);
-  assert.match(city.summary, /Dec 2, 2026/);
+  assert.match(city.summary, /Dec 6, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -750,7 +752,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /Dec 3, 2026/);
   assert.match(city.summary, /Dec 4, 2026/);
   assert.match(city.summary, /Dec 5, 2026/);
-  assert.match(city.summary, /Dec 2, 2026/);
+  assert.match(city.summary, /Dec 6, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -909,4 +911,64 @@ test("the extra day guide adds only published daily fees", async () => {
   assert.match(header, /\/guides\/what-an-extra-day-costs/);
   assert.match(footer, /\/guides\/what-an-extra-day-costs/);
   assert.match(cities, /\/guides\/what-an-extra-day-costs/);
+});
+
+test("the Dec 6 recheck kept the same prices and the per-yard guide divides only published sizes", async () => {
+  for (const id of recheckedOnDec6) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-06");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-06");
+  }
+  const bvr = companies.find((company) => company.id === "bvr-waste-and-recycling");
+  const tcw = companies.find((company) => company.id === "texas-commercial-waste");
+  for (const offer of [...bvr.data.offers, ...tcw.data.offers]) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  const aggieland = companies.find((company) => company.id === "aggieland-dumpster-rentals");
+  assert.deepEqual(
+    aggieland.data.offers.map((offer) => [offer.price, offer.perTon, offer.includedTons]),
+    [
+      [300, 50, 2],
+      [350, 50, 2],
+      [400, 50, 2],
+      [450, 50, 2],
+    ],
+  );
+  assert.equal(aggieland.data.offers[0].deliveryLabel, "Included within 20 miles of 77845. $50 if farther.");
+  const guide = await readFile(
+    path.resolve("src/content/guides/price-per-yard-which-dumpster-size-is-the-best-deal.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  assert.match(guide, /title: "Price per yard: which dumpster size is the best deal"/);
+  assert.match(guide, /rocking-h-dumpsters\/40-yard/);
+  assert.match(guide, /\$14\.875 per yard/);
+  assert.match(guide, /\$29\.50 per yard/);
+  assert.match(guide, /\$10 per yard/);
+  assert.match(guide, /one third of a cent is left over/);
+  assert.match(guide, /does not divide those prices by 20/);
+  assert.match(guide, /updated: "2026-12-06"/);
+  assert.match(guide, /Dec 6, 2026/);
+  assert.match(guide, /Dec 4, 2026/);
+  const rows = selectOffers(companies, {
+    only: "rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard,waste-falcon/10-yard,waste-falcon/15-yard,waste-falcon/20-yard,waste-falcon/30-yard,bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day",
+    product: "rental",
+  });
+  assert.equal(rows.length, 10);
+  assert.equal(rows.every((row) => row.offer.price != null && row.offer.sizeYards != null), true);
+  assert.equal(rows.some((row) => row.companyId === "aggieland-dumpster-rentals"), false);
+  const allowed = new Set([
+    10, 14, 15, 16, 19, 21, 25, 28, 29, 32, 36, 40, 42, 45, 60, 73, 100, 295, 300, 350, 365, 380,
+    395, 400, 420, 425, 450, 475, 495, 595,
+  ]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/price-per-yard-which-dumpster-size-is-the-best-deal/);
+  assert.match(footer, /\/guides\/price-per-yard-which-dumpster-size-is-the-best-deal/);
+  assert.match(cities, /\/guides\/price-per-yard-which-dumpster-size-is-the-best-deal/);
 });

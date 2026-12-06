@@ -5,7 +5,7 @@
   "cities": ["college-station", "bryan", "iola", "navasota", "caldwell"],
   "kind": "roll-off",
   "summary": "Roll-off containers, open-top boxes, and compactors for Caldwell, Bryan, College Station, and the broader Brazos Valley. The roll-off page lists 20, 30, and 40 cubic yard open top boxes. No dollar price is published. The homepage service area list names Navasota and Iola under Grimes County, and also names Hearne, Franklin, Calvert, Madisonville, Caldwell, Somerville, Snook, Brenham, and Anderson, inside a 50-mile radius of Bryan.",
-  "checked": "2026-12-02",
+  "checked": "2026-12-06",
   "accepted": "The page says dumpsters can hold construction debris, old furniture, yard waste, and general clutter. A detailed allowed list is not published.",
   "prohibited": null,
   "address": "1820 N Harvey Mitchell Parkway, Bryan, TX 77807",
@@ -38,7 +38,7 @@
       "note": "Roll-off containers page lists a 20 cubic yard open top box, along with 30 and 40 cubic yard open top boxes. No dollar price, rental days, or included tons are published. The dumpster rental page also does not publish a dollar price. It names Caldwell, Bryan, and College Station, plus Anderson, Leon, Grimes, Madison, Robertson, and Burleson counties. Address listed: 1820 N Harvey Mitchell Parkway, Bryan, TX 77807. Other phones on that page: 800-299-7171, 979-822-5826, and 855-231-0194. The homepage service area list names Franklin, Hearne, and Calvert under Robertson County, Madisonville under Madison County, Caldwell, Somerville, and Snook under Burleson County, Brenham under Washington County, and Navasota, Anderson, and Iola under Grimes County, inside a 50-mile radius of Bryan.",
       "sourceUrl": "https://www.texascommercialwaste.com/roll-off-containers",
       "sourceLabel": "Texas Commercial Waste roll-off containers",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "30-yard",
@@ -61,7 +61,7 @@
       "note": "Roll-off containers page lists a 30 cubic yard open top box, along with 20 and 40 cubic yard open top boxes. No dollar price, rental days, or included tons are published. The dumpster rental page also does not publish a dollar price. It names Caldwell, Bryan, and College Station, plus Anderson, Leon, Grimes, Madison, Robertson, and Burleson counties. Address listed: 1820 N Harvey Mitchell Parkway, Bryan, TX 77807.",
       "sourceUrl": "https://www.texascommercialwaste.com/roll-off-containers",
       "sourceLabel": "Texas Commercial Waste roll-off containers",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     },
     {
       "id": "40-yard",
@@ -84,7 +84,7 @@
       "note": "Roll-off containers page lists a 40 cubic yard open top box, along with 20 and 30 cubic yard open top boxes. No dollar price, rental days, or included tons are published. The dumpster rental page also does not publish a dollar price. It names Caldwell, Bryan, and College Station, plus Anderson, Leon, Grimes, Madison, Robertson, and Burleson counties. Address listed: 1820 N Harvey Mitchell Parkway, Bryan, TX 77807.",
       "sourceUrl": "https://www.texascommercialwaste.com/roll-off-containers",
       "sourceLabel": "Texas Commercial Waste roll-off containers",
-      "checked": "2026-12-02"
+      "checked": "2026-12-06"
     }
   ]
 }
