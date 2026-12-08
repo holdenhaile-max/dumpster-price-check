@@ -35,15 +35,13 @@ const priced = new Set([295, 300, 350, 365, 380, 395, 400, 420, 425, 450, 475, 4
 const perTon = new Set([50, 60, 42]);
 const recheckedOnNov26 = new Set();
 const recheckedOnNov30 = new Set();
-const recheckedOnDec4 = new Set([
-  "texas-disposal-systems",
-  "waste-falcon",
-]);
+const recheckedOnDec4 = new Set();
 const recheckedOnNov24 = new Set();
 const recheckedOnDec1 = new Set();
-const recheckedOnDec5 = new Set([
-  "cti-response",
-  "pronto-services",
+const recheckedOnDec5 = new Set(["cti-response", "pronto-services"]);
+const recheckedOnDec8 = new Set([
+  "texas-disposal-systems",
+  "waste-falcon",
   "bin-there-dump-that-aggieland",
 ]);
 const recheckedOnNov25 = new Set();
@@ -87,6 +85,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec5.has(company.id)) expectedChecked = "2026-12-05";
     if (recheckedOnDec6.has(company.id)) expectedChecked = "2026-12-06";
     if (recheckedOnDec7.has(company.id)) expectedChecked = "2026-12-07";
+    if (recheckedOnDec8.has(company.id)) expectedChecked = "2026-12-08";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -189,7 +188,7 @@ test("the 1-3 day guide is linked and uses only those published short prices", a
   assert.match(guide, /updated: "2026-12-04"/);
   assert.match(guide, /Dec 6, 2026/);
   assert.match(guide, /Dec 7, 2026/);
-  assert.match(guide, /Dec 4, 2026/);
+  assert.match(guide, /Dec 8, 2026/);
   assert.match(guide, /\/guides\/dump-trailer-vs-roll-off-dumpster/);
   assert.match(guide, /\$300 plus tax/);
   assert.match(guide, /\$350 plus tax/);
@@ -483,8 +482,8 @@ test("missing prices sort last and call for quote does not look like a dollar am
 
 test("the Dec 4 recheck kept the same dollar amounts", () => {
   const falconDate = companies.find((item) => item.id === "waste-falcon");
-  assert.equal(falconDate.data.checked, "2026-12-04");
-  for (const offer of falconDate.data.offers) assert.equal(offer.checked, "2026-12-04");
+  assert.equal(falconDate.data.checked, "2026-12-08");
+  for (const offer of falconDate.data.offers) assert.equal(offer.checked, "2026-12-08");
   const aggieland = companies.find((company) => company.id === "aggieland-dumpster-rentals");
   assert.deepEqual(
     aggieland.data.offers.map((offer) => offer.price),
@@ -710,8 +709,8 @@ test("Iola lists only companies whose own pages name the town", async () => {
 
 test("the Dec 4 recheck kept Texas Disposal Systems on the same quote rows", () => {
   const tdsOnly = companies.find((item) => item.id === "texas-disposal-systems");
-  assert.equal(tdsOnly.data.checked, "2026-12-04");
-  for (const offer of tdsOnly.data.offers) assert.equal(offer.checked, "2026-12-04");
+  assert.equal(tdsOnly.data.checked, "2026-12-08");
+  for (const offer of tdsOnly.data.offers) assert.equal(offer.checked, "2026-12-08");
 });
 
 test("the Dec 3 recheck kept the same prices and moved only the date", () => {
@@ -754,7 +753,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 7, 2026/);
-  assert.match(city.summary, /Dec 4, 2026/);
+  assert.match(city.summary, /Dec 8, 2026/);
   assert.match(city.summary, /Dec 5, 2026/);
   assert.match(city.summary, /Dec 6, 2026/);
   assert.equal(city.faqs.length >= 4, true);
@@ -819,7 +818,7 @@ test("Caldwell lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 7, 2026/);
-  assert.match(city.summary, /Dec 4, 2026/);
+  assert.match(city.summary, /Dec 8, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -896,7 +895,7 @@ test("the extra day guide adds only published daily fees", async () => {
   assert.match(guide, /\$483/);
   assert.match(guide, /does not add \$8 to \$425/);
   assert.match(guide, /updated: "2026-12-05"/);
-  assert.match(guide, /Dec 4, 2026/);
+  assert.match(guide, /Dec 8, 2026/);
   assert.match(guide, /Dec 5, 2026/);
   const rows = selectOffers(companies, {
     only: "rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard,waste-falcon/20-yard,waste-falcon/30-yard",
@@ -956,7 +955,7 @@ test("the Dec 6 recheck kept the same prices and the per-yard guide divides only
   assert.match(guide, /does not divide those prices by 20/);
   assert.match(guide, /updated: "2026-12-06"/);
   assert.match(guide, /Dec 6, 2026/);
-  assert.match(guide, /Dec 4, 2026/);
+  assert.match(guide, /Dec 8, 2026/);
   const rows = selectOffers(companies, {
     only: "rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard,waste-falcon/10-yard,waste-falcon/15-yard,waste-falcon/20-yard,waste-falcon/30-yard,bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day",
     product: "rental",
@@ -1027,7 +1026,7 @@ test("the Dec 7 recheck kept the same prices and the trailer guide uses those ro
   assert.match(guide, /updated: "2026-12-07"/);
   assert.match(guide, /Dec 7, 2026/);
   assert.match(guide, /Dec 6, 2026/);
-  assert.match(guide, /Dec 4, 2026/);
+  assert.match(guide, /Dec 8, 2026/);
   const rows = selectOffers(companies, {
     only: "aggieland-dumpster-rentals/1-day,aggieland-dumpster-rentals/2-day,aggieland-dumpster-rentals/3-day,aggieland-dumpster-rentals/7-day,bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day,rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard,waste-falcon/10-yard,waste-falcon/15-yard,waste-falcon/20-yard,waste-falcon/30-yard",
     product: "rental",
@@ -1046,4 +1045,76 @@ test("the Dec 7 recheck kept the same prices and the trailer guide uses those ro
   assert.match(header, /\/guides\/dump-trailer-vs-roll-off-dumpster/);
   assert.match(footer, /\/guides\/dump-trailer-vs-roll-off-dumpster/);
   assert.match(cities, /\/guides\/dump-trailer-vs-roll-off-dumpster/);
+});
+
+test("the Dec 8 recheck kept the same prices and the delivery guide uses those lines", async () => {
+  for (const id of recheckedOnDec8) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-08");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-08");
+  }
+  const falcon = companies.find((company) => company.id === "waste-falcon");
+  assert.deepEqual(
+    falcon.data.offers.map((offer) => [offer.id, offer.price, offer.status]),
+    [
+      ["10-yard", 365, "verified"],
+      ["15-yard", 380, "verified"],
+      ["15-yard-swap", 380, "verified"],
+      ["20-yard", 425, "conflict"],
+      ["30-yard", 475, "conflict"],
+    ],
+  );
+  assert.match(falcon.data.summary, /same-day drop-off is often available/);
+  assert.match(falcon.data.summary, /booking pages do not say that/);
+  const tds = companies.find((company) => company.id === "texas-disposal-systems");
+  for (const offer of tds.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  assert.match(tds.data.summary, /one to two business days/);
+  assert.match(tds.data.summary, /\$100 off/);
+  assert.match(tds.data.summary, /not a rental price/);
+  const bin = companies.find((company) => company.id === "bin-there-dump-that-aggieland");
+  for (const offer of bin.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  assert.match(bin.data.summary, /same-day delivery availability/);
+  assert.match(bin.data.summary, /next-day dumpster delivery/);
+  const guide = await readFile(
+    path.resolve("src/content/guides/same-day-or-next-day-dumpster-delivery.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  assert.match(guide, /title: Same-day or next-day dumpster delivery/);
+  assert.match(guide, /bcs-junk-removal\/15-yard-3-day/);
+  assert.match(guide, /waste-falcon\/30-yard/);
+  assert.match(guide, /call before noon/);
+  assert.match(guide, /when availability permits/);
+  assert.match(guide, /one to two business days/);
+  assert.match(guide, /\$100 off/);
+  assert.match(guide, /not stored as a rental price/);
+  assert.match(guide, /page not found/);
+  assert.match(guide, /updated: "2026-12-08"/);
+  assert.match(guide, /Dec 8, 2026/);
+  assert.match(guide, /Dec 7, 2026/);
+  assert.match(guide, /Dec 5, 2026/);
+  const rows = selectOffers(companies, {
+    only: "bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day,waste-falcon/10-yard,waste-falcon/15-yard,waste-falcon/20-yard,waste-falcon/30-yard",
+    product: "rental",
+  });
+  assert.equal(rows.length, 6);
+  assert.equal(rows.every((row) => row.offer.price != null), true);
+  const allowed = new Set([
+    8, 10, 25, 42, 45, 50, 60, 100, 295, 300, 350, 365, 380, 395, 400, 420, 425, 450, 475, 495, 595,
+  ]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/same-day-or-next-day-dumpster-delivery/);
+  assert.match(footer, /\/guides\/same-day-or-next-day-dumpster-delivery/);
+  assert.match(cities, /\/guides\/same-day-or-next-day-dumpster-delivery/);
 });
