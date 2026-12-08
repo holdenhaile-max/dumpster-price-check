@@ -57,6 +57,7 @@ const required = [
   projectSize,
   placement,
   trailer,
+  path.join("guides", "same-day-or-next-day-dumpster-delivery", "index.html"),
   about,
 ];
 
@@ -79,8 +80,8 @@ for (const rel of required) {
     continue;
   }
   if (rel === week) {
-    if (!html.includes("Dec 4, 2026") || !html.includes('datetime="2026-12-04"')) {
-      problems.push(`${rel} is missing the Dec 4 checked date`);
+    if (!html.includes("Dec 8, 2026") || !html.includes('datetime="2026-12-08"')) {
+      problems.push(`${rel} is missing the Dec 8 checked date`);
     }
     if (!html.includes("Dec 5, 2026") || !html.includes('datetime="2026-12-05"')) {
       problems.push(`${rel} is missing the Dec 5 checked date`);
@@ -211,7 +212,7 @@ for (const phrase of [
   "appliances with Freon removed",
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
   'datetime="2026-12-06"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
@@ -231,8 +232,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 {
   const html = must(path.join("companies", "waste-falcon", "index.html"));
-  if (!html.includes('datetime="2026-12-04"')) {
-    problems.push("waste-falcon is missing the Dec 4 checked date");
+  if (!html.includes('datetime="2026-12-08"')) {
+    problems.push("waste-falcon is missing the Dec 8 checked date");
+  }
+  if (html.includes('datetime="2026-12-04"')) {
+    problems.push("waste-falcon still shows the Dec 4 checked date");
   }
   if (html.includes("2026-11-30")) {
     problems.push("waste-falcon still shows the Nov 30 checked date");
@@ -273,8 +277,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
 {
   const id = "texas-disposal-systems";
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-04"')) {
-    problems.push(`${id} is missing the Dec 4 checked date`);
+  if (!html.includes('datetime="2026-12-08"')) {
+    problems.push(`${id} is missing the Dec 8 checked date`);
+  }
+  if (html.includes('datetime="2026-12-04"')) {
+    problems.push(`${id} still shows the Dec 4 checked date`);
   }
   if (html.includes("2026-11-29")) {
     problems.push(`${id} still shows the Nov 29 checked date`);
@@ -306,8 +313,11 @@ if (/\bft\b|feet|foot/i.test(tdsPage.match(/22L x 8W x 3\.5H[\s\S]{0,80}/)?.[0] 
 
 for (const id of ["bin-there-dump-that-aggieland"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-05"')) {
-    problems.push(`${id} is missing the Dec 5 checked date`);
+  if (!html.includes('datetime="2026-12-08"')) {
+    problems.push(`${id} is missing the Dec 8 checked date`);
+  }
+  if (html.includes('datetime="2026-12-05"')) {
+    problems.push(`${id} still shows the Dec 5 checked date`);
   }
   if (html.includes("2026-12-02")) {
     problems.push(`${id} still shows the Dec 2 checked date`);
@@ -414,7 +424,7 @@ for (const phrase of [
   "does not guess",
   "Included tons are not listed",
   "8,000 lbs",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
 ]) {
   if (!tonsHtml.includes(phrase)) problems.push(`Ton fee page is missing ${phrase}`);
 }
@@ -459,6 +469,9 @@ if (!sitemap.includes("/guides/price-per-yard-which-dumpster-size-is-the-best-de
 if (!sitemap.includes("/guides/dump-trailer-vs-roll-off-dumpster/")) {
   problems.push("Sitemap is missing the dump trailer vs roll-off guide");
 }
+if (!sitemap.includes("/guides/same-day-or-next-day-dumpster-delivery/")) {
+  problems.push("Sitemap is missing the same-day or next-day guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -497,7 +510,7 @@ for (const phrase of [
   "4 tons included",
   "14 days",
   "select areas",
-  "Dec 4, 2026",
+  "Dec 8, 2026",
   "Dec 6, 2026",
   "Dec 5, 2026",
   "BVR Waste and Recycling",
@@ -519,7 +532,7 @@ for (const phrase of [
   "Call for quote",
   "select areas",
   "Dec 7, 2026",
-  "Dec 4, 2026",
+  "Dec 8, 2026",
   "Dec 5, 2026",
   "Dec 6, 2026",
   "Texas Commercial Waste",
@@ -551,7 +564,7 @@ for (const phrase of [
   "$42 per ton",
   "Call for quote",
   "does not guess",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
 ]) {
   if (!projectHtml.includes(phrase)) problems.push(`Project size page is missing ${phrase}`);
 }
@@ -574,7 +587,7 @@ for (const phrase of [
   "no checked rental price",
   "979-775-7171",
   "979-321-4123",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
   '"2026-11-27"',
 ]) {
   if (!placementHtml.includes(phrase)) problems.push(`Placement page is missing ${phrase}`);
@@ -594,7 +607,7 @@ for (const phrase of [
   "does not list a 40-yard",
   "8,000-12,000 lbs",
   "12,000-16,000 lbs",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
 ]) {
   if (!largeHtml.includes(phrase)) problems.push(`30 vs 40 page is missing ${phrase}`);
 }
@@ -616,9 +629,9 @@ for (const phrase of [
   "$491",
   "$499",
   "does not add $8 to $425",
-  "Dec 4, 2026",
+  "Dec 8, 2026",
   "Dec 5, 2026",
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
 ]) {
   if (!extraDayHtml.includes(phrase)) problems.push(`Extra day page is missing ${phrase}`);
 }
@@ -640,8 +653,8 @@ for (const phrase of [
   "one third of a cent is left over",
   "does not divide those prices by 20",
   "Dec 6, 2026",
-  "Dec 4, 2026",
-  'datetime="2026-12-04"',
+  "Dec 8, 2026",
+  'datetime="2026-12-08"',
 ]) {
   if (!perYardHtml.includes(phrase)) problems.push(`Price per yard page is missing ${phrase}`);
 }
@@ -670,10 +683,10 @@ for (const phrase of [
   "14 days",
   "Dec 7, 2026",
   "Dec 6, 2026",
-  "Dec 4, 2026",
+  "Dec 8, 2026",
   'datetime="2026-12-07"',
   'datetime="2026-12-06"',
-  'datetime="2026-12-04"',
+  'datetime="2026-12-08"',
 ]) {
   if (!trailerHtml.includes(phrase)) problems.push(`Dump trailer vs roll-off page is missing ${phrase}`);
 }
@@ -682,6 +695,37 @@ if (!trailerHtml.includes(`${normalized}/guides/dump-trailer-vs-roll-off-dumpste
 }
 if (trailerHtml.includes("\u2014") || trailerHtml.includes("\u2013")) {
   problems.push("Dump trailer vs roll-off page contains a dash that is not a hyphen");
+}
+
+const deliveryHtml = must(path.join("guides", "same-day-or-next-day-dumpster-delivery", "index.html"));
+for (const phrase of [
+  "Published prices from companies that also state a delivery speed",
+  "Delivery time is published. The rental price is not.",
+  "call before noon",
+  "when availability permits",
+  "one to two business days",
+  "$365",
+  "$380",
+  "$420",
+  "$425",
+  "$475",
+  "$100 off",
+  "not stored as a rental price",
+  "page not found",
+  "Dec 8, 2026",
+  "Dec 7, 2026",
+  "Dec 5, 2026",
+  'datetime="2026-12-08"',
+  'datetime="2026-12-07"',
+  'datetime="2026-12-05"',
+]) {
+  if (!deliveryHtml.includes(phrase)) problems.push(`Delivery speed page is missing ${phrase}`);
+}
+if (!deliveryHtml.includes(`${normalized}/guides/same-day-or-next-day-dumpster-delivery/`)) {
+  problems.push("Delivery speed page is missing its own nav link");
+}
+if (deliveryHtml.includes("\u2014") || deliveryHtml.includes("\u2013")) {
+  problems.push("Delivery speed page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {
