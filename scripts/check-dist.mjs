@@ -58,6 +58,7 @@ const required = [
   placement,
   trailer,
   path.join("guides", "same-day-or-next-day-dumpster-delivery", "index.html"),
+  path.join("guides", "how-long-is-the-dumpster", "index.html"),
   about,
 ];
 
@@ -74,8 +75,8 @@ for (const rel of required) {
     if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-07"')) {
       problems.push(`${rel} is missing the Dec 7 checked date`);
     }
-    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-06"')) {
-      problems.push(`${rel} is missing the Dec 6 checked date`);
+    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-09"')) {
+      problems.push(`${rel} is missing the Dec 9 checked date`);
     }
     continue;
   }
@@ -83,8 +84,8 @@ for (const rel of required) {
     if (!html.includes("Dec 8, 2026") || !html.includes('datetime="2026-12-08"')) {
       problems.push(`${rel} is missing the Dec 8 checked date`);
     }
-    if (!html.includes("Dec 5, 2026") || !html.includes('datetime="2026-12-05"')) {
-      problems.push(`${rel} is missing the Dec 5 checked date`);
+    if (!html.includes("Dec 9, 2026") || !html.includes('datetime="2026-12-09"')) {
+      problems.push(`${rel} is missing the Dec 9 checked date`);
     }
     continue;
   }
@@ -136,6 +137,9 @@ for (const rel of required) {
     ["Dec 4, 2026", "2026-12-04"],
     ["Dec 5, 2026", "2026-12-05"],
     ["Dec 6, 2026", "2026-12-06"],
+    ["Dec 7, 2026", "2026-12-07"],
+    ["Dec 8, 2026", "2026-12-08"],
+    ["Dec 9, 2026", "2026-12-09"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -248,8 +252,11 @@ for (const id of ["bcs-junk-removal"]) {
 
 {
   const html = must(path.join("companies", "aggieland-dumpster-rentals", "index.html"));
-  if (!html.includes('datetime="2026-12-06"')) {
-    problems.push("aggieland-dumpster-rentals is missing the Dec 6 checked date");
+  if (!html.includes('datetime="2026-12-09"')) {
+    problems.push("aggieland-dumpster-rentals is missing the Dec 9 checked date");
+  }
+  if (html.includes('datetime="2026-12-06"')) {
+    problems.push("aggieland-dumpster-rentals still shows the Dec 6 checked date");
   }
   if (html.includes('datetime="2026-12-03"')) {
     problems.push("aggieland-dumpster-rentals still shows the Dec 3 checked date");
@@ -331,8 +338,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["cti-response", "pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-05"')) {
-    problems.push(`${id} is missing the Dec 5 checked date`);
+  if (!html.includes('datetime="2026-12-09"')) {
+    problems.push(`${id} is missing the Dec 9 checked date`);
+  }
+  if (html.includes('datetime="2026-12-05"')) {
+    problems.push(`${id} still shows the Dec 5 checked date`);
   }
   if (html.includes("2026-12-01")) {
     problems.push(`${id} still shows the Dec 1 checked date`);
@@ -472,6 +482,9 @@ if (!sitemap.includes("/guides/dump-trailer-vs-roll-off-dumpster/")) {
 if (!sitemap.includes("/guides/same-day-or-next-day-dumpster-delivery/")) {
   problems.push("Sitemap is missing the same-day or next-day guide");
 }
+if (!sitemap.includes("/guides/how-long-is-the-dumpster/")) {
+  problems.push("Sitemap is missing the box length guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -512,7 +525,7 @@ for (const phrase of [
   "select areas",
   "Dec 8, 2026",
   "Dec 6, 2026",
-  "Dec 5, 2026",
+  "Dec 9, 2026",
   "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
@@ -533,7 +546,7 @@ for (const phrase of [
   "select areas",
   "Dec 7, 2026",
   "Dec 8, 2026",
-  "Dec 5, 2026",
+  "Dec 9, 2026",
   "Dec 6, 2026",
   "Texas Commercial Waste",
   "CTI Response",
@@ -684,8 +697,9 @@ for (const phrase of [
   "Dec 7, 2026",
   "Dec 6, 2026",
   "Dec 8, 2026",
+  "Dec 9, 2026",
   'datetime="2026-12-07"',
-  'datetime="2026-12-06"',
+  'datetime="2026-12-09"',
   'datetime="2026-12-08"',
 ]) {
   if (!trailerHtml.includes(phrase)) problems.push(`Dump trailer vs roll-off page is missing ${phrase}`);
@@ -715,9 +729,10 @@ for (const phrase of [
   "Dec 8, 2026",
   "Dec 7, 2026",
   "Dec 5, 2026",
+  "Dec 9, 2026",
   'datetime="2026-12-08"',
   'datetime="2026-12-07"',
-  'datetime="2026-12-05"',
+  'datetime="2026-12-09"',
 ]) {
   if (!deliveryHtml.includes(phrase)) problems.push(`Delivery speed page is missing ${phrase}`);
 }
@@ -726,6 +741,45 @@ if (!deliveryHtml.includes(`${normalized}/guides/same-day-or-next-day-dumpster-d
 }
 if (deliveryHtml.includes("\u2014") || deliveryHtml.includes("\u2013")) {
   problems.push("Delivery speed page contains a dash that is not a hyphen");
+}
+
+const lengthHtml = must(path.join("guides", "how-long-is-the-dumpster", "index.html"));
+for (const phrase of [
+  "A dollar price and a printed box size",
+  "Length, width, and height are not printed",
+  "A box size is printed. The rental price is not.",
+  "14 ft long",
+  "22 ft long",
+  "does not say which number is the length",
+  "22L x 8W x 3.5H",
+  "does not name the unit",
+  "60 feet",
+  "23 feet",
+  "6 to 8 pickup loads",
+  "similar amount of space as an F250",
+  "fits in one parking space",
+  "$365",
+  "$425",
+  "$475",
+  "$300",
+  "$595",
+  "did not resolve",
+  "Dec 9, 2026",
+  "Dec 8, 2026",
+  "Dec 7, 2026",
+  'datetime="2026-12-09"',
+  'datetime="2026-12-08"',
+]) {
+  if (!lengthHtml.includes(phrase)) problems.push(`Box length page is missing ${phrase}`);
+}
+if (!lengthHtml.includes(`${normalized}/guides/how-long-is-the-dumpster/`)) {
+  problems.push("Box length page is missing its own nav link");
+}
+if (lengthHtml.includes("\u2014") || lengthHtml.includes("\u2013")) {
+  problems.push("Box length page contains a dash that is not a hyphen");
+}
+if (/\bfeet\b/.test(lengthHtml.match(/22L x 8W x 3\.5H[\s\S]{0,120}/)?.[0] || "")) {
+  problems.push("Box length page calls an unnamed Texas Disposal Systems unit feet");
 }
 
 if (problems.length) {

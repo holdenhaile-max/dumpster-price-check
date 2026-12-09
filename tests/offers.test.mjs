@@ -38,7 +38,12 @@ const recheckedOnNov30 = new Set();
 const recheckedOnDec4 = new Set();
 const recheckedOnNov24 = new Set();
 const recheckedOnDec1 = new Set();
-const recheckedOnDec5 = new Set(["cti-response", "pronto-services"]);
+const recheckedOnDec5 = new Set();
+const recheckedOnDec9 = new Set([
+  "cti-response",
+  "pronto-services",
+  "aggieland-dumpster-rentals",
+]);
 const recheckedOnDec8 = new Set([
   "texas-disposal-systems",
   "waste-falcon",
@@ -52,7 +57,6 @@ const recheckedOnDec3 = new Set();
 const recheckedOnDec6 = new Set([
   "bvr-waste-and-recycling",
   "texas-commercial-waste",
-  "aggieland-dumpster-rentals",
 ]);
 const recheckedOnDec7 = new Set([
   "bcs-junk-removal",
@@ -86,6 +90,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec6.has(company.id)) expectedChecked = "2026-12-06";
     if (recheckedOnDec7.has(company.id)) expectedChecked = "2026-12-07";
     if (recheckedOnDec8.has(company.id)) expectedChecked = "2026-12-08";
+    if (recheckedOnDec9.has(company.id)) expectedChecked = "2026-12-09";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -754,7 +759,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 7, 2026/);
   assert.match(city.summary, /Dec 8, 2026/);
-  assert.match(city.summary, /Dec 5, 2026/);
+  assert.match(city.summary, /Dec 9, 2026/);
   assert.match(city.summary, /Dec 6, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -1117,4 +1122,83 @@ test("the Dec 8 recheck kept the same prices and the delivery guide uses those l
   assert.match(header, /\/guides\/same-day-or-next-day-dumpster-delivery/);
   assert.match(footer, /\/guides\/same-day-or-next-day-dumpster-delivery/);
   assert.match(cities, /\/guides\/same-day-or-next-day-dumpster-delivery/);
+});
+
+test("the Dec 9 recheck kept the same prices and the length guide uses printed sizes", async () => {
+  for (const id of recheckedOnDec9) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-09");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-09");
+  }
+  const cti = companies.find((company) => company.id === "cti-response");
+  for (const offer of cti.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+    assert.equal(offer.dimensions, null);
+  }
+  const pronto = companies.find((company) => company.id === "pronto-services");
+  for (const offer of pronto.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  assert.match(pronto.data.summary, /Huntsville/);
+  assert.match(pronto.data.summary, /does not publish a dollar rental rate/);
+  const aggieland = companies.find((company) => company.id === "aggieland-dumpster-rentals");
+  assert.deepEqual(
+    aggieland.data.offers.map((offer) => [offer.price, offer.perTon, offer.includedTons, offer.sizeYards]),
+    [
+      [300, 50, 2, null],
+      [350, 50, 2, null],
+      [400, 50, 2, null],
+      [450, 50, 2, null],
+    ],
+  );
+  assert.match(aggieland.data.summary, /6 to 8 pickup loads/);
+  assert.equal(aggieland.data.offers[0].dimensions, null);
+  const guide = await readFile(
+    path.resolve("src/content/guides/how-long-is-the-dumpster.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  assert.match(guide, /title: How long is the dumpster/);
+  assert.match(guide, /waste-falcon\/20-yard/);
+  assert.match(guide, /waste-falcon\/10-yard/);
+  assert.match(guide, /14 ft long/);
+  assert.match(guide, /22 ft long/);
+  assert.match(guide, /does not say which number is the length/);
+  assert.match(guide, /22L x 8W x 3.5H/);
+  assert.match(guide, /does not name the unit/);
+  assert.match(guide, /60 feet/);
+  assert.match(guide, /23 feet/);
+  assert.match(guide, /6 to 8 pickup loads/);
+  assert.match(guide, /did not resolve/);
+  assert.match(guide, /updated: "2026-12-09"/);
+  assert.match(guide, /Dec 9, 2026/);
+  assert.match(guide, /Dec 8, 2026/);
+  assert.match(guide, /Dec 7, 2026/);
+  const priced = selectOffers(companies, {
+    only: "waste-falcon/10-yard,waste-falcon/20-yard,waste-falcon/30-yard",
+    product: "rental",
+  });
+  assert.equal(priced.length, 3);
+  assert.equal(priced.every((row) => row.offer.price != null && row.offer.dimensions), true);
+  const unpriced = selectOffers(companies, {
+    only: "texas-disposal-systems/20-yard,only-1-rentals/30-yard,bin-there-dump-that-aggieland/4-yard",
+    product: "rental",
+  });
+  assert.equal(unpriced.length, 3);
+  assert.equal(unpriced.every((row) => row.offer.price == null && row.offer.dimensions), true);
+  const allowed = new Set([
+    5, 8, 32, 42, 45, 50, 60, 73, 125, 295, 300, 350, 365, 380, 395, 400, 420, 425, 450, 475, 495,
+    595,
+  ]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/how-long-is-the-dumpster/);
+  assert.match(footer, /\/guides\/how-long-is-the-dumpster/);
+  assert.match(cities, /\/guides\/how-long-is-the-dumpster/);
 });
