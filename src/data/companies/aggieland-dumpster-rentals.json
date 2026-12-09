@@ -2,10 +2,13 @@
   "name": "Aggieland Dumpster Rentals",
   "website": "https://aggielanddumpsters.com/",
   "phone": "979-574-2303",
-  "cities": ["college-station", "bryan"],
+  "cities": [
+    "college-station",
+    "bryan"
+  ],
   "kind": "dump-trailer",
-  "summary": "Dump trailers for Bryan and College Station. The company does not state an exact yard size. The FAQ says the trailers average just under 20 yards and sit within a few yards of each other.",
-  "checked": "2026-12-06",
+  "summary": "Dump trailers for Bryan and College Station. The company does not state an exact yard size. The FAQ says the trailers average just under 20 yards and sit within a few yards of each other. The FAQ says that is equivalent to 6 to 8 pickup loads.",
+  "checked": "2026-12-09",
   "accepted": "The FAQ says no items are completely prohibited. Extra fees apply if tires, Freon units, or chemicals are disposed of. Those fee amounts are not published.",
   "prohibited": "The FAQ says no items are completely prohibited.",
   "address": null,
@@ -23,7 +26,7 @@
       "product": "rental",
       "sizeYards": null,
       "dimensions": null,
-      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. They are dump trailers, not roll-off boxes.",
+      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. It says that is equivalent to 6 to 8 pickup loads. They are dump trailers, not roll-off boxes.",
       "daysIncluded": 1,
       "daysAreTypical": false,
       "includedTons": 2,
@@ -36,17 +39,17 @@
       "deliveryLabel": "Included within 20 miles of 77845. $50 if farther.",
       "status": "verified",
       "shortNote": "Exact yard size is not stated. Price is plus tax. 2 tons included.",
-      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published.",
+      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published. The FAQ says that is equivalent to 6 to 8 pickup loads.",
       "sourceUrl": "https://aggielanddumpsters.com/",
       "sourceLabel": "Aggieland Dumpster Rentals",
-      "checked": "2026-12-06"
+      "checked": "2026-12-09"
     },
     {
       "id": "2-day",
       "product": "rental",
       "sizeYards": null,
       "dimensions": null,
-      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. They are dump trailers, not roll-off boxes.",
+      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. It says that is equivalent to 6 to 8 pickup loads. They are dump trailers, not roll-off boxes.",
       "daysIncluded": 2,
       "daysAreTypical": false,
       "includedTons": 2,
@@ -59,17 +62,17 @@
       "deliveryLabel": "Included within 20 miles of 77845. $50 if farther.",
       "status": "verified",
       "shortNote": "Exact yard size is not stated. Price is plus tax. 2 tons included.",
-      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published.",
+      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published. The FAQ says that is equivalent to 6 to 8 pickup loads.",
       "sourceUrl": "https://aggielanddumpsters.com/",
       "sourceLabel": "Aggieland Dumpster Rentals",
-      "checked": "2026-12-06"
+      "checked": "2026-12-09"
     },
     {
       "id": "3-day",
       "product": "rental",
       "sizeYards": null,
       "dimensions": null,
-      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. They are dump trailers, not roll-off boxes.",
+      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. It says that is equivalent to 6 to 8 pickup loads. They are dump trailers, not roll-off boxes.",
       "daysIncluded": 3,
       "daysAreTypical": false,
       "includedTons": 2,
@@ -82,17 +85,17 @@
       "deliveryLabel": "Included within 20 miles of 77845. $50 if farther.",
       "status": "verified",
       "shortNote": "Exact yard size is not stated. Price is plus tax. 2 tons included.",
-      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published.",
+      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published. The FAQ says that is equivalent to 6 to 8 pickup loads.",
       "sourceUrl": "https://aggielanddumpsters.com/",
       "sourceLabel": "Aggieland Dumpster Rentals",
-      "checked": "2026-12-06"
+      "checked": "2026-12-09"
     },
     {
       "id": "7-day",
       "product": "rental",
       "sizeYards": null,
       "dimensions": null,
-      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. They are dump trailers, not roll-off boxes.",
+      "fit": "The FAQ says the trailers average just under 20 yards and are within a few yards of each other. It says that is equivalent to 6 to 8 pickup loads. They are dump trailers, not roll-off boxes.",
       "daysIncluded": 7,
       "daysAreTypical": false,
       "includedTons": 2,
@@ -105,10 +108,10 @@
       "deliveryLabel": "Included within 20 miles of 77845. $50 if farther.",
       "status": "verified",
       "shortNote": "Exact yard size is not stated. Price is plus tax. 2 tons included.",
-      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published.",
+      "note": "Dump trailer, not a roll-off box. The FAQ says units average just under 20 yards. Homepage price is plus tax. Rate includes 2 tons and delivery within 20 miles of 77845. $50 if farther. Mid-rental swap is $125. Extra day fee is not published. The FAQ says that is equivalent to 6 to 8 pickup loads.",
       "sourceUrl": "https://aggielanddumpsters.com/",
       "sourceLabel": "Aggieland Dumpster Rentals",
-      "checked": "2026-12-06"
+      "checked": "2026-12-09"
     }
   ]
 }
