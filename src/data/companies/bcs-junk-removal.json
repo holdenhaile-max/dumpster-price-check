@@ -5,7 +5,7 @@
   "cities": ["college-station", "bryan", "iola", "navasota", "caldwell"],
   "kind": "roll-off",
   "summary": "A 15-yard dumpster with rear double doors. The company says it fits in one parking space. Serves College Station, Bryan, and nearby towns including Navasota, Brenham, Caldwell, Somerville, and Iola.",
-  "checked": "2026-12-07",
+  "checked": "2026-12-10",
   "accepted": "Terms say any non-flammable junk. Tires are taken for an extra fee of $10 each.",
   "prohibited": "Terms say they do not accept brush or hazardous waste. If you are not sure, call before the appointment.",
   "address": null,
@@ -18,8 +18,8 @@
     "Whether tax is included"
   ],
   "junkRemoval": {
-    "summary": "Junk removal prices from the company's own pages, checked Dec 7, 2026. The company says online prices can change with the job. The detailed list shows furniture and appliances at $20 to $30 each. The same page also says the cost of additional items is set when you get a quote.",
-    "checked": "2026-12-07",
+    "summary": "Junk removal prices from the company's own pages, checked Dec 10, 2026. The company says online prices can change with the job. The detailed list shows furniture and appliances at $20 to $30 each. The same page also says the cost of additional items is set when you get a quote.",
+    "checked": "2026-12-10",
     "items": [
       {
         "label": "Minimum",
@@ -112,7 +112,7 @@
       "note": "Compact 15-yard dumpster with rear double doors. The company says it fits in one parking space. Dump fee is $60 per ton. No included tonnage is stated. Tax, deposit, extra day fee, and delivery fee are not published. Next-day delivery when availability permits.",
       "sourceUrl": "https://bcsjunkremoval.com/dumpster-rental-service",
       "sourceLabel": "BCS Junk Removal dumpster rental",
-      "checked": "2026-12-07"
+      "checked": "2026-12-10"
     },
     {
       "id": "15-yard-7-day",
@@ -135,7 +135,7 @@
       "note": "Compact 15-yard dumpster with rear double doors. The company says it fits in one parking space. Dump fee is $60 per ton. No included tonnage is stated. Tax, deposit, extra day fee, and delivery fee are not published. Next-day delivery when availability permits.",
       "sourceUrl": "https://bcsjunkremoval.com/dumpster-rental-service",
       "sourceLabel": "BCS Junk Removal dumpster rental",
-      "checked": "2026-12-07"
+      "checked": "2026-12-10"
     }
   ]
 }

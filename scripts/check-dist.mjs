@@ -59,6 +59,7 @@ const required = [
   trailer,
   path.join("guides", "same-day-or-next-day-dumpster-delivery", "index.html"),
   path.join("guides", "how-long-is-the-dumpster", "index.html"),
+  path.join("guides", "cheapest-dumpster-by-size-brazos-valley", "index.html"),
   about,
 ];
 
@@ -72,8 +73,8 @@ for (const rel of required) {
     problems.push(`${rel} contains a dash that is not a hyphen`);
   }
   if (rel === weekend) {
-    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-07"')) {
-      problems.push(`${rel} is missing the Dec 7 checked date`);
+    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-10"')) {
+      problems.push(`${rel} is missing the Dec 10 checked date`);
     }
     if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-09"')) {
       problems.push(`${rel} is missing the Dec 9 checked date`);
@@ -140,6 +141,7 @@ for (const rel of required) {
     ["Dec 7, 2026", "2026-12-07"],
     ["Dec 8, 2026", "2026-12-08"],
     ["Dec 9, 2026", "2026-12-09"],
+    ["Dec 10, 2026", "2026-12-10"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -194,7 +196,7 @@ for (const phrase of [
   "4 tons limit",
   "7 days, typical",
   "Not listed",
-  'datetime="2026-12-06"',
+  'datetime="2026-12-10"',
 ]) {
   if (!includedHtml.includes(phrase)) problems.push(`What's included page is missing ${phrase}`);
 }
@@ -217,7 +219,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-12-08"',
-  'datetime="2026-12-06"',
+  'datetime="2026-12-10"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
 }
@@ -227,8 +229,11 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
 
 for (const id of ["bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-07"')) {
-    problems.push(`${id} is missing the Dec 7 checked date`);
+  if (!html.includes('datetime="2026-12-10"')) {
+    problems.push(`${id} is missing the Dec 10 checked date`);
+  }
+  if (html.includes('datetime="2026-12-07"')) {
+    problems.push(`${id} still shows the Dec 7 checked date`);
   }
   if (html.includes("2026-11-29") || html.includes("2026-11-26") || html.includes("2026-11-20")) {
     problems.push(`${id} still shows an old checked date`);
@@ -264,8 +269,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-06"')) {
-    problems.push(`${id} is missing the Dec 6 checked date`);
+  if (!html.includes('datetime="2026-12-10"')) {
+    problems.push(`${id} is missing the Dec 10 checked date`);
+  }
+  if (html.includes('datetime="2026-12-06"')) {
+    problems.push(`${id} still shows the Dec 6 checked date`);
   }
   if (html.includes('datetime="2026-12-02"')) {
     problems.push(`${id} still shows the Dec 2 checked date`);
@@ -358,8 +366,8 @@ for (const id of ["cti-response", "pronto-services"]) {
   }
 }
 const bcsPage = must(path.join("companies", "bcs-junk-removal", "index.html"));
-if (!bcsPage.includes("Dec 7, 2026")) {
-  problems.push("BCS junk removal summary is missing Dec 7, 2026");
+if (!bcsPage.includes("Dec 10, 2026")) {
+  problems.push("BCS junk removal summary is missing Dec 10, 2026");
 }
 if (bcsPage.includes("Nov 27, 2026")) {
   problems.push("BCS junk removal summary still says Nov 27, 2026");
@@ -485,6 +493,9 @@ if (!sitemap.includes("/guides/same-day-or-next-day-dumpster-delivery/")) {
 if (!sitemap.includes("/guides/how-long-is-the-dumpster/")) {
   problems.push("Sitemap is missing the box length guide");
 }
+if (!sitemap.includes("/guides/cheapest-dumpster-by-size-brazos-valley/")) {
+  problems.push("Sitemap is missing the cheapest-by-size guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -505,7 +516,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
   "Dec 7, 2026",
-  "Dec 6, 2026",
+  "Dec 10, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -524,7 +535,7 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Dec 8, 2026",
-  "Dec 6, 2026",
+  "Dec 10, 2026",
   "Dec 9, 2026",
   "BVR Waste and Recycling",
 ]) {
@@ -544,10 +555,9 @@ for (const phrase of [
   "$60 per ton",
   "Call for quote",
   "select areas",
-  "Dec 7, 2026",
+  "Dec 10, 2026",
   "Dec 8, 2026",
   "Dec 9, 2026",
-  "Dec 6, 2026",
   "Texas Commercial Waste",
   "CTI Response",
 ]) {
@@ -730,8 +740,9 @@ for (const phrase of [
   "Dec 7, 2026",
   "Dec 5, 2026",
   "Dec 9, 2026",
+  "Dec 10, 2026",
   'datetime="2026-12-08"',
-  'datetime="2026-12-07"',
+  'datetime="2026-12-10"',
   'datetime="2026-12-09"',
 ]) {
   if (!deliveryHtml.includes(phrase)) problems.push(`Delivery speed page is missing ${phrase}`);
