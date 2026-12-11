@@ -60,6 +60,7 @@ const required = [
   path.join("guides", "same-day-or-next-day-dumpster-delivery", "index.html"),
   path.join("guides", "how-long-is-the-dumpster", "index.html"),
   path.join("guides", "cheapest-dumpster-by-size-brazos-valley", "index.html"),
+  path.join("guides", "rocking-h-32-or-73-per-ton", "index.html"),
   about,
 ];
 
@@ -142,6 +143,7 @@ for (const rel of required) {
     ["Dec 8, 2026", "2026-12-08"],
     ["Dec 9, 2026", "2026-12-09"],
     ["Dec 10, 2026", "2026-12-10"],
+    ["Dec 11, 2026", "2026-12-11"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -328,8 +330,11 @@ if (/\bft\b|feet|foot/i.test(tdsPage.match(/22L x 8W x 3\.5H[\s\S]{0,80}/)?.[0] 
 
 for (const id of ["bin-there-dump-that-aggieland"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-08"')) {
-    problems.push(`${id} is missing the Dec 8 checked date`);
+  if (!html.includes('datetime="2026-12-11"')) {
+    problems.push(`${id} is missing the Dec 11 checked date`);
+  }
+  if (html.includes('datetime="2026-12-08"')) {
+    problems.push(`${id} still shows the Dec 8 checked date`);
   }
   if (html.includes('datetime="2026-12-05"')) {
     problems.push(`${id} still shows the Dec 5 checked date`);
@@ -399,7 +404,7 @@ for (const phrase of [
   "$5 per day to extend rental",
   "Fuel surcharge",
   "979-398-2755",
-  'datetime="2026-12-07"',
+  'datetime="2026-12-11"',
 ]) {
   if (!rocking.includes(phrase)) problems.push(`Rocking H page is missing ${phrase}`);
 }
@@ -409,12 +414,18 @@ if (rocking.includes("2026-11-30")) {
 if (rocking.includes("2026-11-26")) {
   problems.push("rocking-h-dumpsters still shows the Nov 26 checked date");
 }
+if (rocking.includes('datetime="2026-12-07"')) {
+  problems.push("rocking-h-dumpsters still shows the Dec 7 checked date");
+}
 if (rocking.includes('datetime="2026-12-04"')) {
   problems.push("rocking-h-dumpsters still shows the Dec 4 checked date");
 }
 const only1 = must(path.join("companies", "only-1-rentals", "index.html"));
-for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-07"']) {
+for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-11"']) {
   if (!only1.includes(phrase)) problems.push(`Only 1 Rentals page is missing ${phrase}`);
+}
+if (only1.includes('datetime="2026-12-07"')) {
+  problems.push("only-1-rentals still shows the Dec 7 checked date");
 }
 if (only1.includes('datetime="2026-12-03"')) {
   problems.push("only-1-rentals still shows the Dec 3 checked date");
@@ -496,6 +507,9 @@ if (!sitemap.includes("/guides/how-long-is-the-dumpster/")) {
 if (!sitemap.includes("/guides/cheapest-dumpster-by-size-brazos-valley/")) {
   problems.push("Sitemap is missing the cheapest-by-size guide");
 }
+if (!sitemap.includes("/guides/rocking-h-32-or-73-per-ton/")) {
+  problems.push("Sitemap is missing the two ton rates guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -515,7 +529,7 @@ for (const phrase of [
   "Call for quote",
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
-  "Dec 7, 2026",
+  "Dec 11, 2026",
   "Dec 10, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
@@ -708,7 +722,7 @@ for (const phrase of [
   "Dec 6, 2026",
   "Dec 8, 2026",
   "Dec 9, 2026",
-  'datetime="2026-12-07"',
+  'datetime="2026-12-11"',
   'datetime="2026-12-09"',
   'datetime="2026-12-08"',
 ]) {
@@ -791,6 +805,38 @@ if (lengthHtml.includes("\u2014") || lengthHtml.includes("\u2013")) {
 }
 if (/\bfeet\b/.test(lengthHtml.match(/22L x 8W x 3\.5H[\s\S]{0,120}/)?.[0] || "")) {
   problems.push("Box length page calls an unnamed Texas Disposal Systems unit feet");
+}
+
+const twoRates = path.join("guides", "rocking-h-32-or-73-per-ton", "index.html");
+const twoRatesHtml = must(twoRates);
+for (const phrase of [
+  "Rocking H base prices",
+  "If every ton is billed",
+  "does not average",
+  "does not state included tons",
+  "not the same kind of number",
+  "$295",
+  "$327",
+  "$559",
+  "$641",
+  "$887",
+  "$32",
+  "$73",
+  "6,000 lbs",
+  "page not found",
+  "did not resolve",
+  "Dec 11, 2026",
+  "Dec 10, 2026",
+  "Dec 8, 2026",
+  'datetime="2026-12-11"',
+]) {
+  if (!twoRatesHtml.includes(phrase)) problems.push(`Two ton rates page is missing ${phrase}`);
+}
+if (!twoRatesHtml.includes(`${normalized}/guides/rocking-h-32-or-73-per-ton/`)) {
+  problems.push("Two ton rates page is missing its own nav link");
+}
+if (twoRatesHtml.includes("\u2014") || twoRatesHtml.includes("\u2013")) {
+  problems.push("Two ton rates page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {
