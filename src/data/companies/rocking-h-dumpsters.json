@@ -5,7 +5,7 @@
   "cities": ["college-station", "bryan", "iola"],
   "kind": "roll-off",
   "summary": "Roll-off dumpsters based in Franklin, TX. The service area list includes Bryan, College Station, Hearne, Madisonville, Calvert, Franklin, Kurten, Wixon Valley, Iola, and other towns. Item pages publish the prices. Those pages do not list a separate Bryan or College Station rate.",
-  "checked": "2026-12-07",
+  "checked": "2026-12-11",
   "accepted": "The item pages do not publish an allowed-item list. Tires are an additional $10 to $25 each, and the price varies by tire size. Appliances with Freon are an additional $20 each.",
   "prohibited": "The item pages say they do not accept heavy fill such as rock, gravel, stone, dirt, sand, brick, concrete, asphalt, or rubber pellets. They do not accept liquids, paint, batteries, asbestos, harmful chemicals, flammable liquids, or other items classified as environmental hazards.",
   "address": "12098 FM 1940, Franklin, TX 77856",
@@ -36,10 +36,10 @@
       "deliveryLabel": "Fuel surcharge based on distance to the jobsite. Amount not published.",
       "status": "verified",
       "shortNote": "Up to 10 days. Tonnage is $32 or $73 per ton. The page does not say which rate applies. Included tons are not stated.",
-      "note": "Item page lists $295 for a 10 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton. The spec line says depending on landfill, and the description says the price is determined by the nearest landfill to the jobsite. The page does not say which rate applies, and it does not state included tons. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated. The service area page says a fuel surcharge may be added outside the normal service area.",
+      "note": "Item page lists $295 for a 10 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton. The spec line says depending on landfill, and the description says the price is determined by the nearest landfill to the jobsite. The page does not say which rate applies, and it does not state included tons. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated. The service area page says a fuel surcharge may be added outside the normal service area. A description in the page code prints a size of 14 ft long, 7 ft wide, and 3 ft high, and it leaves the extension and the extra-weight fields blank. The visible price block says 10 cubic yards and does not list length, width, or height, so those dimensions were not stored.",
       "sourceUrl": "https://www.rockinghdumpsters.com/items/10_yard_dumpster_(10_day)/",
       "sourceLabel": "Rocking H Dumpsters 10-yard item page",
-      "checked": "2026-12-07"
+      "checked": "2026-12-11"
     },
     {
       "id": "20-yard",
@@ -59,10 +59,10 @@
       "deliveryLabel": "Fuel surcharge based on distance to the jobsite. Amount not published.",
       "status": "verified",
       "shortNote": "Up to 10 days. Tonnage is $32 or $73 per ton. The page does not say which rate applies. Included tons are not stated.",
-      "note": "Item page lists $395 for a 20 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton, determined by the nearest landfill. The page does not say which rate applies, and it does not state included tons. The open-ended item page shows the same $395 and up to 10 days. It says size 20 yards, $5 per day to extend, and $32 or $73 per ton depending on landfill. It does not publish a different open-ended price. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated.",
+      "note": "Item page lists $395 for a 20 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton, determined by the nearest landfill. The page does not say which rate applies, and it does not state included tons. The open-ended item page shows the same $395 and up to 10 days. It says size 20 yards, $5 per day to extend, and $32 or $73 per ton depending on landfill. It does not publish a different open-ended price. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated. A description in the page code says this size includes 3 tons of disposal. That line is not in the visible price block. The 10-yard and 40-yard pages do not say it. The tons cell stays Not listed.",
       "sourceUrl": "https://www.rockinghdumpsters.com/items/20_yard_dumpster_(10_day)/",
       "sourceLabel": "Rocking H Dumpsters 20-yard item page",
-      "checked": "2026-12-07"
+      "checked": "2026-12-11"
     },
     {
       "id": "30-yard",
@@ -82,10 +82,10 @@
       "deliveryLabel": "Fuel surcharge based on distance to the jobsite. Amount not published.",
       "status": "verified",
       "shortNote": "Up to 10 days. Tonnage is $32 or $73 per ton. The page does not say which rate applies. Included tons are not stated.",
-      "note": "Item page lists $495 for a 30 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton, determined by the nearest landfill. The page does not say which rate applies, and it does not state included tons. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated.",
+      "note": "Item page lists $495 for a 30 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton, determined by the nearest landfill. The page does not say which rate applies, and it does not state included tons. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated. A description in the page code says this size includes 3 tons (6,000 lbs) of disposal and 10 days of rental not including the day of delivery. That line is not in the visible price block. The visible block says up to 10 days and does not state included tons, so the days cell stays at 10 and the tons cell stays Not listed.",
       "sourceUrl": "https://www.rockinghdumpsters.com/items/30_yard_dumpster_(10_day)/",
       "sourceLabel": "Rocking H Dumpsters 30-yard item page",
-      "checked": "2026-12-07"
+      "checked": "2026-12-11"
     },
     {
       "id": "40-yard",
@@ -108,7 +108,7 @@
       "note": "Item page lists $595 for a 40 cubic yard dumpster. Days are up to 10 days. Rent time extension is $5 per day. The page says rentals can be kept for a maximum of 3 months. Tonnage is $32 or $73 per ton, determined by the nearest landfill. The page does not say which rate applies, and it does not state included tons. A fuel surcharge is calculated from the distance to the jobsite. The amount is not published. Tax is not stated.",
       "sourceUrl": "https://www.rockinghdumpsters.com/items/40_yard_dumpster/",
       "sourceLabel": "Rocking H Dumpsters 40-yard item page",
-      "checked": "2026-12-07"
+      "checked": "2026-12-11"
     }
   ]
 }
