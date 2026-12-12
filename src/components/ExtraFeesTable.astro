@@ -1,0 +1,326 @@
+---
+import { getCollection } from "astro:content";
+import { href } from "../lib/paths";
+import { sortRows, textSortValue } from "../lib/sort-keys.mjs";
+import SourceCite from "./SourceCite.astro";
+
+interface FeeCell {
+  text: string;
+  sort: string;
+}
+
+interface FeeRow {
+  tires: FeeCell;
+  freon: FeeCell;
+  swap: FeeCell;
+  travel: FeeCell;
+  relocation: FeeCell;
+  sources: { label: string; url: string }[];
+}
+
+const notPublished: FeeCell = { text: "Not published", sort: "Not published" };
+
+const fees: Record<string, FeeRow> = {
+  "waste-falcon": {
+    tires: {
+      text: "$10 each. The homepage FAQ says tires are not allowed.",
+      sort: "$10 each",
+    },
+    freon: { text: "$25 each", sort: "$25 each" },
+    swap: { text: "$380 for a 15-yard swap", sort: "$380" },
+    travel: {
+      text: "A travel fee applies outside 25 miles of College Station. The amount is not published.",
+      sort: "Not published",
+    },
+    relocation: notPublished,
+    sources: [
+      { label: "Waste Falcon pricing page", url: "https://wastefalcon.com/pricing/" },
+      { label: "Waste Falcon 15-yard swap", url: "https://book.wastefalcon.com/items/15-yard-dumpster-swapout/" },
+      { label: "Waste Falcon 20-yard booking page", url: "https://book.wastefalcon.com/items/20-yard-dumpster/" },
+    ],
+  },
+  "aggieland-dumpster-rentals": {
+    tires: {
+      text: "A fee can apply. The amount is not published.",
+      sort: "Not published",
+    },
+    freon: {
+      text: "A fee can apply. The amount is not published.",
+      sort: "Not published",
+    },
+    swap: { text: "$125 mid-rental swap", sort: "$125" },
+    travel: {
+      text: "$50 if delivery is farther than 20 miles from the shop in College Station.",
+      sort: "$50",
+    },
+    relocation: notPublished,
+    sources: [
+      { label: "Aggieland Dumpster Rentals", url: "https://aggielanddumpsters.com/" },
+      { label: "Aggieland Dumpster Rentals FAQ", url: "https://aggielanddumpsters.com/faqs/" },
+    ],
+  },
+  "rocking-h-dumpsters": {
+    tires: {
+      text: "$10 to $25 each. The price varies by tire size.",
+      sort: "$10 to $25 each",
+    },
+    freon: { text: "$20 each", sort: "$20 each" },
+    swap: notPublished,
+    travel: {
+      text: "A fuel surcharge is based on distance. The amount is not published.",
+      sort: "Not published",
+    },
+    relocation: notPublished,
+    sources: [
+      {
+        label: "Rocking H Dumpsters 10-yard item page",
+        url: "https://www.rockinghdumpsters.com/items/10_yard_dumpster_(10_day)/",
+      },
+    ],
+  },
+  "bcs-junk-removal": {
+    tires: { text: "$10 each", sort: "$10 each" },
+    freon: notPublished,
+    swap: notPublished,
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      { label: "BCS Junk Removal terms", url: "https://bcsjunkremoval.com/terms-conditions" },
+    ],
+  },
+  "texas-disposal-systems": {
+    tires: { text: "Not allowed", sort: "Not allowed" },
+    freon: {
+      text: "Accepted only with Freon removed. No fee is published.",
+      sort: "Not published",
+    },
+    swap: {
+      text: "Empty-and-return is offered. No price is published.",
+      sort: "Not published",
+    },
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      {
+        label: "Texas Disposal Systems College Station roll-off",
+        url: "https://www.texasdisposal.com/roll-off-dumpster-rental-college-station/",
+      },
+    ],
+  },
+  "pronto-services": {
+    tires: { text: "Not allowed", sort: "Not allowed" },
+    freon: {
+      text: "Appliances may have an extra disposal fee. The page does not say Freon. The amount is not published.",
+      sort: "Not published",
+    },
+    swap: notPublished,
+    travel: {
+      text: "A trip fee applies if the site is not ready. The amount is not published.",
+      sort: "Not published",
+    },
+    relocation: notPublished,
+    sources: [
+      { label: "Pronto Services dumpster FAQ", url: "https://www.prontoservices.net/dumpster-faq" },
+    ],
+  },
+  "only-1-rentals": {
+    tires: { text: "Not allowed", sort: "Not allowed" },
+    freon: { text: "Not allowed", sort: "Not allowed" },
+    swap: {
+      text: "A swap can be requested. No price is published.",
+      sort: "Not published",
+    },
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      { label: "Only 1 Rentals roll-off dumpsters", url: "https://www.only1rentals.com/roll-off-dumpsters/" },
+    ],
+  },
+  "cti-response": {
+    tires: notPublished,
+    freon: notPublished,
+    swap: {
+      text: "Swap-outs are offered. No price is published.",
+      sort: "Not published",
+    },
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      {
+        label: "CTI Response Bryan and College Station",
+        url: "https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/",
+      },
+    ],
+  },
+  "bin-there-dump-that-aggieland": {
+    tires: notPublished,
+    freon: notPublished,
+    swap: notPublished,
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      {
+        label: "Bin There Dump That Aggieland rates",
+        url: "https://www.bintheredumpthat.com/aggieland-dumpster-rentals/bin-rates-sizes/",
+      },
+    ],
+  },
+  "bvr-waste-and-recycling": {
+    tires: notPublished,
+    freon: notPublished,
+    swap: notPublished,
+    travel: notPublished,
+    relocation: {
+      text: "The page says to call if the dumpster needs to be moved. No price is published.",
+      sort: "Not published",
+    },
+    sources: [
+      {
+        label: "BVR commercial roll-off dumpsters",
+        url: "https://www.bvrwasteandrecycling.com/commercial-roll-off-dumpsters",
+      },
+    ],
+  },
+  "texas-commercial-waste": {
+    tires: notPublished,
+    freon: notPublished,
+    swap: notPublished,
+    travel: notPublished,
+    relocation: notPublished,
+    sources: [
+      {
+        label: "Texas Commercial Waste roll-off containers",
+        url: "https://www.texascommercialwaste.com/roll-off-containers",
+      },
+    ],
+  },
+};
+
+const checked = "2026-12-12";
+const companies = await getCollection("companies");
+const rows = sortRows(
+  companies.map((company) => {
+    const fee = fees[company.id];
+    const tires = fee?.tires ?? notPublished;
+    const freon = fee?.freon ?? notPublished;
+    const swap = fee?.swap ?? notPublished;
+    const travel = fee?.travel ?? notPublished;
+    const relocation = fee?.relocation ?? notPublished;
+    return {
+      id: company.id,
+      name: company.data.name,
+      phone: company.data.phone,
+      tires: tires.text,
+      freon: freon.text,
+      swap: swap.text,
+      travel: travel.text,
+      relocation: relocation.text,
+      sources: fee?.sources ?? [{ label: company.data.name, url: company.data.website }],
+      nameSort: textSortValue(company.data.name),
+      tiresSort: textSortValue(tires.sort),
+      freonSort: textSortValue(freon.sort),
+      swapSort: textSortValue(swap.sort),
+      travelSort: textSortValue(travel.sort),
+      relocationSort: textSortValue(relocation.sort),
+    };
+  }),
+  "nameSort",
+  "asc",
+);
+---
+
+{
+  rows.length === 0 ? (
+    <p class="notice">No company file is on this page.</p>
+  ) : (
+    <div class="table-scroll">
+      <p class="small muted checked-line">
+        These fee pages were read on Dec 12, 2026. Not published means that page did not print a
+        dollar amount. It does not mean the fee is free.
+      </p>
+      <table class="wide" data-sortable="true">
+        <caption>Tires, Freon, swaps, travel, and moving the dumpster</caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending">
+              <button type="button" class="sort-button" data-sort="name" data-sort-name="company">
+                Company
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="tires" data-sort-name="tires">
+                Tires
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="freon" data-sort-name="Freon">
+                Freon appliances
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="swap" data-sort-name="swap">
+                Swap
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="travel" data-sort-name="travel">
+                Travel or extra delivery
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="relocation" data-sort-name="relocation">
+                Moving the dumpster
+              </button>
+            </th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row, index) => (
+              <tr
+                data-original={index}
+                data-name={row.nameSort.missing ? undefined : row.nameSort.value}
+                data-name-missing={String(row.nameSort.missing)}
+                data-tires={row.tiresSort.missing ? undefined : row.tiresSort.value}
+                data-tires-missing={String(row.tiresSort.missing)}
+                data-freon={row.freonSort.missing ? undefined : row.freonSort.value}
+                data-freon-missing={String(row.freonSort.missing)}
+                data-swap={row.swapSort.missing ? undefined : row.swapSort.value}
+                data-swap-missing={String(row.swapSort.missing)}
+                data-travel={row.travelSort.missing ? undefined : row.travelSort.value}
+                data-travel-missing={String(row.travelSort.missing)}
+                data-relocation={row.relocationSort.missing ? undefined : row.relocationSort.value}
+                data-relocation-missing={String(row.relocationSort.missing)}
+              >
+                <th scope="row">
+                  <a href={href(`/companies/${row.id}`)}>{row.name}</a>
+                  {row.phone && <div class="small muted">{row.phone}</div>}
+                </th>
+                <td>{row.tires}</td>
+                <td>{row.freon}</td>
+                <td>{row.swap}</td>
+                <td>{row.travel}</td>
+                <td>{row.relocation}</td>
+                <td>
+                  {row.sources.map((source) => (
+                    <SourceCite href={source.url} label={source.label} lastVerified={checked} />
+                  ))}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="sort-note">
+        Sort by company, tires, Freon, swap, travel, or moving the dumpster. Not published stays at
+        the bottom.
+      </p>
+    </div>
+  )
+}
+
+<script>
+  import { initSortableTables } from "../scripts/sort-table.mjs";
+  initSortableTables();
+</script>

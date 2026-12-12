@@ -61,6 +61,7 @@ const required = [
   path.join("guides", "how-long-is-the-dumpster", "index.html"),
   path.join("guides", "cheapest-dumpster-by-size-brazos-valley", "index.html"),
   path.join("guides", "rocking-h-32-or-73-per-ton", "index.html"),
+  path.join("guides", "extra-fees-tires-freon-swaps-and-travel", "index.html"),
   about,
 ];
 
@@ -77,17 +78,17 @@ for (const rel of required) {
     if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-10"')) {
       problems.push(`${rel} is missing the Dec 10 checked date`);
     }
-    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-09"')) {
-      problems.push(`${rel} is missing the Dec 9 checked date`);
+    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-12"')) {
+      problems.push(`${rel} is missing the Dec 12 checked date`);
     }
     continue;
   }
   if (rel === week) {
-    if (!html.includes("Dec 8, 2026") || !html.includes('datetime="2026-12-08"')) {
-      problems.push(`${rel} is missing the Dec 8 checked date`);
+    if (!html.includes("Dec 12, 2026") || !html.includes('datetime="2026-12-12"')) {
+      problems.push(`${rel} is missing the Dec 12 checked date`);
     }
-    if (!html.includes("Dec 9, 2026") || !html.includes('datetime="2026-12-09"')) {
-      problems.push(`${rel} is missing the Dec 9 checked date`);
+    if (!html.includes("Dec 10, 2026") || !html.includes('datetime="2026-12-10"')) {
+      problems.push(`${rel} is missing the Dec 10 checked date`);
     }
     continue;
   }
@@ -144,6 +145,7 @@ for (const rel of required) {
     ["Dec 9, 2026", "2026-12-09"],
     ["Dec 10, 2026", "2026-12-10"],
     ["Dec 11, 2026", "2026-12-11"],
+    ["Dec 12, 2026", "2026-12-12"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -220,7 +222,7 @@ for (const phrase of [
   "appliances with Freon removed",
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
   'datetime="2026-12-10"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
@@ -243,8 +245,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 {
   const html = must(path.join("companies", "waste-falcon", "index.html"));
-  if (!html.includes('datetime="2026-12-08"')) {
-    problems.push("waste-falcon is missing the Dec 8 checked date");
+  if (!html.includes('datetime="2026-12-12"')) {
+    problems.push("waste-falcon is missing the Dec 12 checked date");
+  }
+  if (html.includes('datetime="2026-12-08"')) {
+    problems.push("waste-falcon still shows the Dec 8 checked date");
   }
   if (html.includes('datetime="2026-12-04"')) {
     problems.push("waste-falcon still shows the Dec 4 checked date");
@@ -259,8 +264,11 @@ for (const id of ["bcs-junk-removal"]) {
 
 {
   const html = must(path.join("companies", "aggieland-dumpster-rentals", "index.html"));
-  if (!html.includes('datetime="2026-12-09"')) {
-    problems.push("aggieland-dumpster-rentals is missing the Dec 9 checked date");
+  if (!html.includes('datetime="2026-12-12"')) {
+    problems.push("aggieland-dumpster-rentals is missing the Dec 12 checked date");
+  }
+  if (html.includes('datetime="2026-12-09"')) {
+    problems.push("aggieland-dumpster-rentals still shows the Dec 9 checked date");
   }
   if (html.includes('datetime="2026-12-06"')) {
     problems.push("aggieland-dumpster-rentals still shows the Dec 6 checked date");
@@ -294,8 +302,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
 {
   const id = "texas-disposal-systems";
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-08"')) {
-    problems.push(`${id} is missing the Dec 8 checked date`);
+  if (!html.includes('datetime="2026-12-12"')) {
+    problems.push(`${id} is missing the Dec 12 checked date`);
+  }
+  if (html.includes('datetime="2026-12-08"')) {
+    problems.push(`${id} still shows the Dec 8 checked date`);
   }
   if (html.includes('datetime="2026-12-04"')) {
     problems.push(`${id} still shows the Dec 4 checked date`);
@@ -453,7 +464,7 @@ for (const phrase of [
   "does not guess",
   "Included tons are not listed",
   "8,000 lbs",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!tonsHtml.includes(phrase)) problems.push(`Ton fee page is missing ${phrase}`);
 }
@@ -510,6 +521,9 @@ if (!sitemap.includes("/guides/cheapest-dumpster-by-size-brazos-valley/")) {
 if (!sitemap.includes("/guides/rocking-h-32-or-73-per-ton/")) {
   problems.push("Sitemap is missing the two ton rates guide");
 }
+if (!sitemap.includes("/guides/extra-fees-tires-freon-swaps-and-travel/")) {
+  problems.push("Sitemap is missing the extra fees guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -548,7 +562,7 @@ for (const phrase of [
   "4 tons included",
   "14 days",
   "select areas",
-  "Dec 8, 2026",
+  "Dec 12, 2026",
   "Dec 10, 2026",
   "Dec 9, 2026",
   "BVR Waste and Recycling",
@@ -570,7 +584,7 @@ for (const phrase of [
   "Call for quote",
   "select areas",
   "Dec 10, 2026",
-  "Dec 8, 2026",
+  "Dec 12, 2026",
   "Dec 9, 2026",
   "Texas Commercial Waste",
   "CTI Response",
@@ -601,7 +615,7 @@ for (const phrase of [
   "$42 per ton",
   "Call for quote",
   "does not guess",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!projectHtml.includes(phrase)) problems.push(`Project size page is missing ${phrase}`);
 }
@@ -624,7 +638,7 @@ for (const phrase of [
   "no checked rental price",
   "979-775-7171",
   "979-321-4123",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
   '"2026-11-27"',
 ]) {
   if (!placementHtml.includes(phrase)) problems.push(`Placement page is missing ${phrase}`);
@@ -644,7 +658,7 @@ for (const phrase of [
   "does not list a 40-yard",
   "8,000-12,000 lbs",
   "12,000-16,000 lbs",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!largeHtml.includes(phrase)) problems.push(`30 vs 40 page is missing ${phrase}`);
 }
@@ -668,7 +682,7 @@ for (const phrase of [
   "does not add $8 to $425",
   "Dec 8, 2026",
   "Dec 5, 2026",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!extraDayHtml.includes(phrase)) problems.push(`Extra day page is missing ${phrase}`);
 }
@@ -691,7 +705,7 @@ for (const phrase of [
   "does not divide those prices by 20",
   "Dec 6, 2026",
   "Dec 8, 2026",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!perYardHtml.includes(phrase)) problems.push(`Price per yard page is missing ${phrase}`);
 }
@@ -723,8 +737,7 @@ for (const phrase of [
   "Dec 8, 2026",
   "Dec 9, 2026",
   'datetime="2026-12-11"',
-  'datetime="2026-12-09"',
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!trailerHtml.includes(phrase)) problems.push(`Dump trailer vs roll-off page is missing ${phrase}`);
 }
@@ -755,7 +768,7 @@ for (const phrase of [
   "Dec 5, 2026",
   "Dec 9, 2026",
   "Dec 10, 2026",
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
   'datetime="2026-12-10"',
   'datetime="2026-12-09"',
 ]) {
@@ -792,8 +805,7 @@ for (const phrase of [
   "Dec 9, 2026",
   "Dec 8, 2026",
   "Dec 7, 2026",
-  'datetime="2026-12-09"',
-  'datetime="2026-12-08"',
+  'datetime="2026-12-12"',
 ]) {
   if (!lengthHtml.includes(phrase)) problems.push(`Box length page is missing ${phrase}`);
 }
@@ -837,6 +849,33 @@ if (!twoRatesHtml.includes(`${normalized}/guides/rocking-h-32-or-73-per-ton/`)) 
 }
 if (twoRatesHtml.includes("\u2014") || twoRatesHtml.includes("\u2013")) {
   problems.push("Two ton rates page contains a dash that is not a hyphen");
+}
+
+const extraFeesHtml = must(path.join("guides", "extra-fees-tires-freon-swaps-and-travel", "index.html"));
+for (const phrase of [
+  "Published mid-rental swap price",
+  "Tires, Freon, swaps, travel, and moving the dumpster",
+  "$10 each",
+  "$25 each",
+  "$20 each",
+  "$10 to $25",
+  "$125 mid-rental swap",
+  "$380",
+  "$50 if delivery is farther than 20 miles",
+  "Not published",
+  "Not allowed",
+  "does not mean the fee is free",
+  "page not found",
+  "Dec 12, 2026",
+  'datetime="2026-12-12"',
+]) {
+  if (!extraFeesHtml.includes(phrase)) problems.push(`Extra fees page is missing ${phrase}`);
+}
+if (!extraFeesHtml.includes(`${normalized}/guides/extra-fees-tires-freon-swaps-and-travel/`)) {
+  problems.push("Extra fees page is missing its own nav link");
+}
+if (extraFeesHtml.includes("\u2014") || extraFeesHtml.includes("\u2013")) {
+  problems.push("Extra fees page contains a dash that is not a hyphen");
 }
 
 if (problems.length) {
