@@ -2,7 +2,7 @@
 
 Dumpster rental prices, checked.
 
-An independent, static comparison of named dumpster and roll-off companies. Version 1 covers College Station, Bryan, Iola, Navasota, and Caldwell, Texas. Prices live in data files. The pages are templates, so a later city or a later guide does not need a new layout.
+An independent, static comparison of named dumpster and roll-off companies. Version 1 covers College Station, Bryan, Iola, Navasota, Caldwell, and Brenham, Texas. Prices live in data files. The pages are templates, so a later city or a later guide does not need a new layout.
 
 There is no server, no database, no tracker, and no custom domain. The built site is a `dist/` folder.
 

@@ -46,6 +46,7 @@ const required = [
   "index.html",
   path.join("cities", "college-station", "index.html"),
   path.join("cities", "bryan", "index.html"),
+  path.join("cities", "brenham", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
   largeSizes,
   week,
@@ -75,8 +76,8 @@ for (const rel of required) {
     problems.push(`${rel} contains a dash that is not a hyphen`);
   }
   if (rel === weekend) {
-    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-10"')) {
-      problems.push(`${rel} is missing the Dec 10 checked date`);
+    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-13"')) {
+      problems.push(`${rel} is missing the Dec 13 checked date`);
     }
     if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-12"')) {
       problems.push(`${rel} is missing the Dec 12 checked date`);
@@ -87,8 +88,8 @@ for (const rel of required) {
     if (!html.includes("Dec 12, 2026") || !html.includes('datetime="2026-12-12"')) {
       problems.push(`${rel} is missing the Dec 12 checked date`);
     }
-    if (!html.includes("Dec 10, 2026") || !html.includes('datetime="2026-12-10"')) {
-      problems.push(`${rel} is missing the Dec 10 checked date`);
+    if (!html.includes("Dec 13, 2026") || !html.includes('datetime="2026-12-13"')) {
+      problems.push(`${rel} is missing the Dec 13 checked date`);
     }
     continue;
   }
@@ -146,6 +147,7 @@ for (const rel of required) {
     ["Dec 10, 2026", "2026-12-10"],
     ["Dec 11, 2026", "2026-12-11"],
     ["Dec 12, 2026", "2026-12-12"],
+    ["Dec 13, 2026", "2026-12-13"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -233,8 +235,11 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
 
 for (const id of ["bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-10"')) {
-    problems.push(`${id} is missing the Dec 10 checked date`);
+  if (!html.includes('datetime="2026-12-13"')) {
+    problems.push(`${id} is missing the Dec 13 checked date`);
+  }
+  if (html.includes('datetime="2026-12-10"')) {
+    problems.push(`${id} still shows the Dec 10 checked date`);
   }
   if (html.includes('datetime="2026-12-07"')) {
     problems.push(`${id} still shows the Dec 7 checked date`);
@@ -362,8 +367,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["cti-response", "pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-09"')) {
-    problems.push(`${id} is missing the Dec 9 checked date`);
+  if (!html.includes('datetime="2026-12-13"')) {
+    problems.push(`${id} is missing the Dec 13 checked date`);
+  }
+  if (html.includes('datetime="2026-12-09"')) {
+    problems.push(`${id} still shows the Dec 9 checked date`);
   }
   if (html.includes('datetime="2026-12-05"')) {
     problems.push(`${id} still shows the Dec 5 checked date`);
@@ -382,8 +390,11 @@ for (const id of ["cti-response", "pronto-services"]) {
   }
 }
 const bcsPage = must(path.join("companies", "bcs-junk-removal", "index.html"));
-if (!bcsPage.includes("Dec 10, 2026")) {
-  problems.push("BCS junk removal summary is missing Dec 10, 2026");
+if (!bcsPage.includes("Dec 13, 2026")) {
+  problems.push("BCS junk removal summary is missing Dec 13, 2026");
+}
+if (bcsPage.includes("Dec 10, 2026")) {
+  problems.push("BCS junk removal summary still says Dec 10, 2026");
 }
 if (bcsPage.includes("Nov 27, 2026")) {
   problems.push("BCS junk removal summary still says Nov 27, 2026");
@@ -533,6 +544,9 @@ if (!sitemap.includes("/cities/navasota/")) {
 if (!sitemap.includes("/cities/caldwell/")) {
   problems.push("Sitemap is missing the Caldwell city page");
 }
+if (!sitemap.includes("/cities/brenham/")) {
+  problems.push("Sitemap is missing the Brenham city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -564,7 +578,7 @@ for (const phrase of [
   "select areas",
   "Dec 12, 2026",
   "Dec 10, 2026",
-  "Dec 9, 2026",
+  "Dec 13, 2026",
   "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
@@ -583,9 +597,9 @@ for (const phrase of [
   "$60 per ton",
   "Call for quote",
   "select areas",
+  "Dec 13, 2026",
   "Dec 10, 2026",
   "Dec 12, 2026",
-  "Dec 9, 2026",
   "Texas Commercial Waste",
   "CTI Response",
 ]) {
@@ -602,6 +616,37 @@ if (
   caldwellHtml.includes("Only 1 Rentals</a>")
 ) {
   problems.push("Caldwell page lists a company that does not name the city");
+}
+
+const brenhamHtml = must(path.join("cities", "brenham", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Brenham",
+  "$380",
+  "$420",
+  "$60 per ton",
+  "Call for quote",
+  "Dec 13, 2026",
+  "Dec 11, 2026",
+  "Dec 10, 2026",
+  "BCS Junk Removal",
+  "CTI Response",
+  "BVR Waste and Recycling",
+  "Texas Commercial Waste",
+  "Bin There Dump That Aggieland",
+]) {
+  if (!brenhamHtml.includes(phrase)) problems.push(`Brenham page is missing ${phrase}`);
+}
+if (brenhamHtml.includes("\u2014") || brenhamHtml.includes("\u2013")) {
+  problems.push("Brenham page contains a dash that is not a hyphen");
+}
+if (
+  brenhamHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  brenhamHtml.includes("Rocking H Dumpsters</a>") ||
+  brenhamHtml.includes("Waste Falcon</a>") ||
+  brenhamHtml.includes("Pronto Services</a>") ||
+  brenhamHtml.includes("Only 1 Rentals</a>")
+) {
+  problems.push("Brenham page lists a company that does not name the city");
 }
 
 const projectHtml = must(projectSize);
@@ -767,10 +812,9 @@ for (const phrase of [
   "Dec 7, 2026",
   "Dec 5, 2026",
   "Dec 9, 2026",
-  "Dec 10, 2026",
+  "Dec 13, 2026",
   'datetime="2026-12-12"',
-  'datetime="2026-12-10"',
-  'datetime="2026-12-09"',
+  'datetime="2026-12-13"',
 ]) {
   if (!deliveryHtml.includes(phrase)) problems.push(`Delivery speed page is missing ${phrase}`);
 }
