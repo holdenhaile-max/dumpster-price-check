@@ -148,6 +148,7 @@ for (const rel of required) {
     ["Dec 11, 2026", "2026-12-11"],
     ["Dec 12, 2026", "2026-12-12"],
     ["Dec 13, 2026", "2026-12-13"],
+    ["Dec 14, 2026", "2026-12-14"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -202,7 +203,7 @@ for (const phrase of [
   "4 tons limit",
   "7 days, typical",
   "Not listed",
-  'datetime="2026-12-10"',
+  'datetime="2026-12-14"',
 ]) {
   if (!includedHtml.includes(phrase)) problems.push(`What's included page is missing ${phrase}`);
 }
@@ -225,7 +226,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-12-12"',
-  'datetime="2026-12-10"',
+  'datetime="2026-12-14"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
 }
@@ -284,8 +285,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 for (const id of ["bvr-waste-and-recycling", "texas-commercial-waste"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-10"')) {
-    problems.push(`${id} is missing the Dec 10 checked date`);
+  if (!html.includes('datetime="2026-12-14"')) {
+    problems.push(`${id} is missing the Dec 14 checked date`);
+  }
+  if (html.includes('datetime="2026-12-10"')) {
+    problems.push(`${id} still shows the Dec 10 checked date`);
   }
   if (html.includes('datetime="2026-12-06"')) {
     problems.push(`${id} still shows the Dec 6 checked date`);
@@ -443,8 +447,11 @@ if (rocking.includes('datetime="2026-12-04"')) {
   problems.push("rocking-h-dumpsters still shows the Dec 4 checked date");
 }
 const only1 = must(path.join("companies", "only-1-rentals", "index.html"));
-for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-11"']) {
+for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-14"']) {
   if (!only1.includes(phrase)) problems.push(`Only 1 Rentals page is missing ${phrase}`);
+}
+if (only1.includes('datetime="2026-12-11"')) {
+  problems.push("only-1-rentals still shows the Dec 11 checked date");
 }
 if (only1.includes('datetime="2026-12-07"')) {
   problems.push("only-1-rentals still shows the Dec 7 checked date");
@@ -547,6 +554,9 @@ if (!sitemap.includes("/cities/caldwell/")) {
 if (!sitemap.includes("/cities/brenham/")) {
   problems.push("Sitemap is missing the Brenham city page");
 }
+if (!sitemap.includes("/cities/hearne/")) {
+  problems.push("Sitemap is missing the Hearne city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -558,7 +568,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
   "Dec 11, 2026",
-  "Dec 10, 2026",
+  "Dec 14, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -577,7 +587,7 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Dec 12, 2026",
-  "Dec 10, 2026",
+  "Dec 14, 2026",
   "Dec 13, 2026",
   "BVR Waste and Recycling",
 ]) {
@@ -598,7 +608,7 @@ for (const phrase of [
   "Call for quote",
   "select areas",
   "Dec 13, 2026",
-  "Dec 10, 2026",
+  "Dec 14, 2026",
   "Dec 12, 2026",
   "Texas Commercial Waste",
   "CTI Response",
@@ -627,7 +637,7 @@ for (const phrase of [
   "Call for quote",
   "Dec 13, 2026",
   "Dec 11, 2026",
-  "Dec 10, 2026",
+  "Dec 14, 2026",
   "BCS Junk Removal",
   "CTI Response",
   "BVR Waste and Recycling",
@@ -647,6 +657,38 @@ if (
   brenhamHtml.includes("Only 1 Rentals</a>")
 ) {
   problems.push("Brenham page lists a company that does not name the city");
+}
+
+const hearneHtml = must(path.join("cities", "hearne", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Hearne",
+  "$295",
+  "$395",
+  "$495",
+  "$595",
+  "Call for quote",
+  "Dec 14, 2026",
+  "Dec 11, 2026",
+  "Dec 13, 2026",
+  "Rocking H Dumpsters",
+  "CTI Response",
+  "Texas Commercial Waste",
+]) {
+  if (!hearneHtml.includes(phrase)) problems.push(`Hearne page is missing ${phrase}`);
+}
+if (hearneHtml.includes("\u2014") || hearneHtml.includes("\u2013")) {
+  problems.push("Hearne page contains a dash that is not a hyphen");
+}
+if (
+  hearneHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  hearneHtml.includes("BCS Junk Removal</a>") ||
+  hearneHtml.includes("Waste Falcon</a>") ||
+  hearneHtml.includes("BVR Waste and Recycling</a>") ||
+  hearneHtml.includes("Pronto Services</a>") ||
+  hearneHtml.includes("Only 1 Rentals</a>") ||
+  hearneHtml.includes("Bin There Dump That Aggieland</a>")
+) {
+  problems.push("Hearne page lists a company that does not name the city");
 }
 
 const projectHtml = must(projectSize);
