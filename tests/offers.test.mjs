@@ -40,9 +40,11 @@ const recheckedOnNov24 = new Set();
 const recheckedOnDec1 = new Set();
 const recheckedOnDec5 = new Set();
 const recheckedOnDec9 = new Set();
-const recheckedOnDec13 = new Set([
+const recheckedOnDec13 = new Set();
+const recheckedOnDec17 = new Set([
   "cti-response",
   "pronto-services",
+  "bvr-waste-and-recycling",
 ]);
 const recheckedOnDec8 = new Set();
 const recheckedOnDec12 = new Set();
@@ -59,7 +61,6 @@ const recheckedOnDec3 = new Set();
 const recheckedOnDec6 = new Set();
 const recheckedOnDec7 = new Set();
 const recheckedOnDec14 = new Set([
-  "bvr-waste-and-recycling",
   "texas-commercial-waste",
   "only-1-rentals",
 ]);
@@ -105,6 +106,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec14.has(company.id)) expectedChecked = "2026-12-14";
     if (recheckedOnDec15.has(company.id)) expectedChecked = "2026-12-15";
     if (recheckedOnDec16.has(company.id)) expectedChecked = "2026-12-16";
+    if (recheckedOnDec17.has(company.id)) expectedChecked = "2026-12-17";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -773,7 +775,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 15, 2026/);
   assert.match(city.summary, /Dec 16, 2026/);
-  assert.match(city.summary, /Dec 13, 2026/);
+  assert.match(city.summary, /Dec 17, 2026/);
   assert.match(city.summary, /Dec 14, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -836,7 +838,7 @@ test("Caldwell lists only companies whose own pages name the town", async () => 
   assert.equal(city.order, 5);
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
-  assert.match(city.summary, /Dec 13, 2026/);
+  assert.match(city.summary, /Dec 17, 2026/);
   assert.match(city.summary, /Dec 14, 2026/);
   assert.match(city.summary, /Dec 16, 2026/);
   assert.equal(city.faqs.length >= 4, true);
@@ -1188,8 +1190,8 @@ test("the Dec 8 recheck kept the same prices and the delivery guide uses those l
 test("the Dec 9 recheck kept the same prices and the length guide uses printed sizes", async () => {
   for (const id of ["cti-response", "pronto-services"]) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-12-13");
-    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-13");
+    assert.equal(company.data.checked, "2026-12-17");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-17");
   }
   const cti = companies.find((company) => company.id === "cti-response");
   for (const offer of cti.data.offers) {
@@ -1496,7 +1498,7 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 15, 2026/);
   assert.match(city.summary, /Dec 14, 2026/);
-  assert.match(city.summary, /Dec 13, 2026/);
+  assert.match(city.summary, /Dec 17, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "rocking-h-dumpsters",
@@ -1529,11 +1531,16 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.equal(aggieland.data.cities.includes("hearne"), false);
   assert.equal(pronto.data.cities.includes("hearne"), false);
   assert.equal(only.data.cities.includes("hearne"), false);
-  assert.equal(bvr.data.checked, "2026-12-14");
+  assert.equal(bvr.data.checked, "2026-12-17");
   assert.equal(only.data.checked, "2026-12-14");
   const tcw = companies.find((company) => company.id === "texas-commercial-waste");
   assert.equal(tcw.data.checked, "2026-12-14");
-  for (const offer of [...bvr.data.offers, ...tcw.data.offers, ...only.data.offers]) {
+  for (const offer of bvr.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+    assert.equal(offer.checked, "2026-12-17");
+  }
+  for (const offer of [...tcw.data.offers, ...only.data.offers]) {
     assert.equal(offer.price, null);
     assert.equal(offer.status, "quote");
     assert.equal(offer.checked, "2026-12-14");
@@ -1554,7 +1561,7 @@ test("Madisonville lists only companies whose own pages name the town", async ()
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 15, 2026/);
   assert.match(city.summary, /Dec 14, 2026/);
-  assert.match(city.summary, /Dec 13, 2026/);
+  assert.match(city.summary, /Dec 17, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "rocking-h-dumpsters",
@@ -1682,4 +1689,63 @@ test("the Dec 16 recheck kept the same prices and the 10-day guide uses those ro
   assert.match(footer, /\/guides\/10-day-dumpster-prices/);
   assert.match(cities, /\/guides\/10-day-dumpster-prices/);
   assert.match(companyPage, /\/guides\/10-day-dumpster-prices/);
+});
+
+test("the Dec 17 recheck kept the same prices and the per-day guide divides published rows", async () => {
+  for (const id of recheckedOnDec17) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-17");
+    for (const offer of company.data.offers) {
+      assert.equal(offer.checked, "2026-12-17");
+      assert.equal(offer.price, null);
+      assert.equal(offer.status, "quote");
+    }
+  }
+  const pronto = companies.find((company) => company.id === "pronto-services");
+  assert.deepEqual(
+    pronto.data.offers.map((offer) => [offer.sizeYards, offer.weightLimitTons]),
+    [
+      [20, 4],
+      [30, 5],
+      [40, 6],
+    ],
+  );
+  const rows = selectOffers(companies, {
+    only: "aggieland-dumpster-rentals/1-day,aggieland-dumpster-rentals/2-day,aggieland-dumpster-rentals/3-day,aggieland-dumpster-rentals/7-day,bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day,waste-falcon/20-yard,waste-falcon/30-yard,rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard",
+    product: "rental",
+  });
+  assert.equal(rows.length, 12);
+  assert.equal(rows.every((row) => row.offer.price != null && row.offer.daysIncluded != null), true);
+  const guide = await readFile(
+    path.resolve("src/content/guides/price-per-day-published-dumpster-rental.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  const companyPage = await readFile(path.resolve("src/pages/companies/[slug].astro"), "utf8");
+  assert.match(guide, /title: Price per day from the published rental/);
+  assert.match(guide, /\$29\.50 per included day/);
+  assert.match(guide, /\$47\.50 per included day/);
+  assert.match(guide, /\$60 per included day/);
+  assert.match(guide, /one third of a cent is left over/);
+  assert.match(guide, /two thirds of a cent is left over/);
+  assert.match(guide, /4 cents under \$450/);
+  assert.match(guide, /3 cents under \$425/);
+  assert.match(guide, /does not list the days/);
+  assert.match(guide, /A county is not stored as the city/);
+  assert.match(guide, /updated: "2026-12-17"/);
+  assert.match(guide, /Dec 17, 2026/);
+  const allowed = new Set([
+    5, 8, 10, 29, 32, 39, 40, 42, 47, 49, 59, 60, 64, 73, 84, 100, 120, 126, 133, 150, 175, 295, 300,
+    350, 365, 380, 395, 400, 420, 424, 425, 449, 450, 475, 495, 540, 559, 595,
+  ]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/price-per-day-published-dumpster-rental/);
+  assert.match(footer, /\/guides\/price-per-day-published-dumpster-rental/);
+  assert.match(cities, /\/guides\/price-per-day-published-dumpster-rental/);
+  assert.match(companyPage, /\/guides\/price-per-day-published-dumpster-rental/);
 });
