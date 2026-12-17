@@ -1,0 +1,109 @@
+---
+title: Price per day from the published rental
+description: The published rental price divided by the published included days. A row is divided only when the company page states both numbers.
+eyebrow: Price per day
+updated: "2026-12-17"
+order: 20
+featured: true
+tables:
+  - caption: Rentals that state a dollar price and included days
+    only: aggieland-dumpster-rentals/1-day,aggieland-dumpster-rentals/2-day,aggieland-dumpster-rentals/3-day,aggieland-dumpster-rentals/7-day,bcs-junk-removal/15-yard-3-day,bcs-junk-removal/15-yard-7-day,waste-falcon/20-yard,waste-falcon/30-yard,rocking-h-dumpsters/10-yard,rocking-h-dumpsters/20-yard,rocking-h-dumpsters/30-yard,rocking-h-dumpsters/40-yard
+    product: rental
+faqs:
+  - question: Which published rental has the lowest price per included day?
+    answer: The Rocking H Dumpsters 10-yard. It is $295 for up to 10 days, which is $29.50 per included day. That is the package price divided by 10. It is not a $29.50 daily rental. The bill for that package is $295. Included tons are not stated. Tonnage is $32 or $73 per ton, and the page does not say which rate applies. Those item pages were read on Dec 15, 2026. They were not re-read on Dec 17.
+  - question: Is the Aggieland 1-day price $300 per day?
+    answer: Yes. The homepage lists 1 day at $300 plus tax, with 2 tons included. $300 divided by 1 day is $300 per day. The 7-day price is $450 plus tax. $450 divided by 7 does not land on a whole cent. 7 times $64.28 is $449.96, which is 4 cents under $450. This page does not round that remainder into a new price. The price file is Dec 15, 2026. It was not re-read on Dec 17.
+  - question: Why is the Waste Falcon 10-yard not divided?
+    answer: The booking page lists $365 and does not list the days. Dividing $365 by a day count the page did not print would be a guess. The 15-yard booking page lists $380 and does not list the days. Those booking pages were read on Dec 16, 2026. The prices were the same. The 20-yard page does state 7 days at $425, and the 30-yard page does state 10 days at $475, so those two rows are divided.
+  - question: Does a lower price per day mean a cheaper dumpster?
+    answer: No. The figure is the package price divided by the included days on that same row. It does not add tons, tax, delivery, or an extra day. Aggieland is plus tax and includes 2 tons. Waste Falcon's 20-yard and 30-yard include 0 tons, then $42 per ton. BCS Junk Removal does not state included tons and lists $60 per ton. Rocking H Dumpsters does not state included tons. A lower per-day figure can still be a higher bill once weight is added, and it can still be the wrong size.
+  - question: Why is there no Franklin, Calvert, or Somerville prices page?
+    answer: A town page needs two companies that publish a dollar rental price and name the town. A county is not stored as the city. Franklin is named by CTI Response, read Dec 17, 2026, and that page publishes no dollar price. Rocking H Dumpsters names Franklin and publishes $295, $395, $495, and $595. That price file is Dec 15, 2026, and it was not re-read on Dec 17. Calvert is in that same Rocking H file. The CTI page read Dec 17 does not name Calvert. Somerville is named by BCS Junk Removal, which publishes $380 and $420. That price file is Dec 16, 2026. BVR Waste and Recycling names Somerville in the areas menu and does not print a dollar price. Those BVR pages were read Dec 17, 2026.
+sources:
+  - label: Aggieland Dumpster Rentals
+    url: https://aggielanddumpsters.com/
+  - label: BCS Junk Removal dumpster rental
+    url: https://bcsjunkremoval.com/dumpster-rental-service
+  - label: Waste Falcon 10-yard booking page
+    url: https://book.wastefalcon.com/items/10-yard-dumpster/
+  - label: Waste Falcon 15-yard booking page
+    url: https://book.wastefalcon.com/items/15-yard-dumpster/
+  - label: Waste Falcon 20-yard booking page
+    url: https://book.wastefalcon.com/items/20-yard-dumpster/
+  - label: Waste Falcon 30-yard booking page
+    url: https://book.wastefalcon.com/items/30-yard-dumpster/
+  - label: Rocking H Dumpsters 10-yard item page
+    url: https://www.rockinghdumpsters.com/items/10_yard_dumpster_(10_day)/
+  - label: Rocking H Dumpsters 20-yard item page
+    url: https://www.rockinghdumpsters.com/items/20_yard_dumpster_(10_day)/
+  - label: Rocking H Dumpsters 30-yard item page
+    url: https://www.rockinghdumpsters.com/items/30_yard_dumpster_(10_day)/
+  - label: Rocking H Dumpsters 40-yard item page
+    url: https://www.rockinghdumpsters.com/items/40_yard_dumpster/
+  - label: CTI Response Bryan and College Station
+    url: https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/
+  - label: Pronto Services residential dumpster rental
+    url: https://www.prontoservices.net/dumpsters/residential-dumpster-rental
+  - label: BVR residential roll-off dumpsters
+    url: https://www.bvrwasteandrecycling.com/residential-roll-off-dumpsters
+  - label: BVR commercial roll-off dumpsters
+    url: https://www.bvrwasteandrecycling.com/commercial-roll-off-dumpsters
+  - label: Only 1 Rentals roll-off
+    url: https://www.only1rentals.com/roll-off-dumpsters/
+---
+
+import PriceTable from "../../components/PriceTable.astro";
+
+The table keeps a row only when the company page states a dollar price and one included day count. Price per day on this page is that price divided by those days. These lines are division. They are not a new quote, and they are not the fee for one extra day. Checked is the day that company's price page was read. If the page does not state the days or the price, the row is not divided.
+
+## Whole cents
+
+Rocking H Dumpsters' item pages were read on Dec 15, 2026. They were not re-read on Dec 17. Each size includes up to 10 days, then $5 per day. The $5 is the published extension. It is not this page's per-day division. Included tons are not stated. Tonnage is $32 or $73 per ton, and the page does not say which rate applies. Tax is not stated.
+
+- 10-yard, $295: $29.50 per included day.
+- 20-yard, $395: $39.50 per included day.
+- 30-yard, $495: $49.50 per included day.
+- 40-yard, $595: $59.50 per included day.
+
+Each larger size is $100 more for the same 10 days, which is $10 more per included day. The 10-yard has the lowest price per included day in the files. The package is still $295. Returning it on day 1 is not priced as $29.50.
+
+Waste Falcon's 30-yard booking page was read on Dec 16, 2026. The dollar amounts were the same. It includes up to 10 days at $475, then $8 a day after day 10. It includes 0 tons, then $42 per ton. $475 divided by 10 is $47.50 per included day. Two tons on the published rate is $84, and $475 plus $84 is $559. This page does not fold that $84 into the $47.50. Tax is not listed. The displayed price is for rentals within 25 miles of College Station.
+
+BCS Junk Removal's 7-day price was read on Dec 16, 2026. It is $420 for 7 days, which is $60 per included day. Included tons are not stated. The dump fee is $60 per ton. Two tons, if every ton is billed, is $120, and $420 plus $120 is $540. This page does not fold that $120 into the $60. Tax is not listed.
+
+Aggieland Dumpster Rentals lists 1 day at $300 plus tax and 2 days at $350 plus tax, with 2 tons included. $300 divided by 1 day is $300 per day. $350 divided by 2 days is $175 per day. The price file is Dec 15, 2026. It was not re-read on Dec 17. The 7-day price is $150 more than the 1-day price. That subtraction is the two published totals. It is not a published fee for day 2 through day 7.
+
+## Division that does not land on a cent
+
+Aggieland's 3-day price is $400 plus tax. $400 divided by 3 is $133.33 per included day, and one third of a cent is left over. The 7-day price is $450 plus tax. 7 times $64.28 is $449.96, which is 4 cents under $450. This page does not call that row $64.28 per day.
+
+BCS Junk Removal's 3-day price is $380. $380 divided by 3 is $126.66 per included day, and two thirds of a cent is left over. The 7-day price is $40 more than the 3-day price. The box size does not change.
+
+Waste Falcon's 20-yard booking page is $425 for up to 7 days, with 0 tons included, then $42 per ton, and $8 a day after day 10. It does not say what days 8, 9, and 10 cost. 7 times $60.71 is $424.97, which is 3 cents under $425. This page does not round that remainder, and it does not add $8 to $425 to invent days 8, 9, and 10. The booking page was read on Dec 16, 2026. The dollar amounts were the same.
+
+## Not divided
+
+Waste Falcon's 10-yard booking page is $365 and does not list the days. The 15-yard booking page is $380 and does not list the days. The 15-yard swap is $380 and does not list the days. Those pages were read on Dec 16, 2026. A day count from the 20-yard or 30-yard page is not copied onto them.
+
+<PriceTable caption="A dollar price is published. The included days are not." only="waste-falcon/10-yard,waste-falcon/15-yard,waste-falcon/15-yard-swap" />
+
+Only 1 Rentals lists a standard rental of 14 days and 4 tons included. It does not publish a dollar rental price. That price file is Dec 14, 2026. It was not re-read on Dec 17. Fourteen days with no dollar price cannot be divided.
+
+<PriceTable caption="14 days are published. The dollar price is not." companies="only-1-rentals" product="rental" />
+
+Pronto Services says rentals run 7 to 10 days and does not print one included day count, a daily extension price, or a dollar rental price. The residential page was read on Dec 17, 2026. The weight limits are still 8,000 lbs, 10,000 lbs, and 12,000 lbs. CTI Response, BVR Waste and Recycling, Texas Disposal Systems, Texas Commercial Waste, and Bin There Dump That Aggieland do not publish a dollar rental price. CTI and BVR were read on Dec 17, 2026. The other three were not re-read on Dec 17. A per-day figure for those rows would be a guess.
+
+The [10-day guide](/guides/10-day-dumpster-prices) keeps rentals whose page states 10 days. The [extra day guide](/guides/what-an-extra-day-costs) adds days only when the page states one daily fee. The [price per yard guide](/guides/price-per-yard-which-dumpster-size-is-the-best-deal) divides by yards, not by days.
+
+## Why Franklin, Calvert, and Somerville still have no page
+
+A town page needs two companies that publish a dollar rental price on their own pages and name the town. This pass did not find that pair. A county named on a company page is not stored as the city.
+
+Franklin is on the CTI Response areas list, read Dec 17, 2026, at [the Bryan and College Station page](https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/). That page lists 10, 20, 30, and 40 yard boxes and does not print a dollar price. Rocking H Dumpsters names Franklin in the Dec 15, 2026 price file and publishes $295, $395, $495, and $595. That company was not re-read on Dec 17. Texas Commercial Waste names Franklin and does not print a dollar price. That price file is Dec 14, 2026. Aggieland Dumpster Rentals' FAQ says the company serves Robertson County and does not name Franklin. Those prices stay off a Franklin page.
+
+Calvert is in the same Rocking H price file. The CTI page read Dec 17, 2026 does not name Calvert. The BVR areas menu on the residential page and the commercial page, read the same day, does not name Calvert. It names College Station, Brenham, La Grange, Somerville, Anderson, Iola, Washington, Bedias, Industry, Chappell Hill, Bryan, Navasota, Burton, Carmine, Bleiblerville, Plantersville, Montgomery, Shiro, Richards, and Mumford. No dollar price is on those pages.
+
+Somerville is named on the BCS terms page. That price file is Dec 16, 2026, with $380 for 3 days and $420 for 7 days. It was not re-read on Dec 17. BVR's areas menu names Somerville and does not print a dollar price. Those pages were read Dec 17, 2026. One priced company is not enough for a Somerville page.
+
+Anderson is on that same BVR menu. Texas Commercial Waste names Anderson and does not print a dollar price. That price file is Dec 14, 2026. No priced company in these files names Anderson. Bremond and Snook are not on the CTI page or the BVR menu read Dec 17, 2026. Texas Disposal Systems names Snook and publishes no dollar price. That price file is Dec 16, 2026. It was not re-read on Dec 17.
