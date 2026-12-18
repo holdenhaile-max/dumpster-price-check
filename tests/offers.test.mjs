@@ -46,6 +46,11 @@ const recheckedOnDec17 = new Set([
   "pronto-services",
   "bvr-waste-and-recycling",
 ]);
+const recheckedOnDec18 = new Set([
+  "only-1-rentals",
+  "texas-commercial-waste",
+  "aggieland-dumpster-rentals",
+]);
 const recheckedOnDec8 = new Set();
 const recheckedOnDec12 = new Set();
 const recheckedOnDec16 = new Set([
@@ -60,15 +65,11 @@ const recheckedOnNov29 = new Set();
 const recheckedOnDec3 = new Set();
 const recheckedOnDec6 = new Set();
 const recheckedOnDec7 = new Set();
-const recheckedOnDec14 = new Set([
-  "texas-commercial-waste",
-  "only-1-rentals",
-]);
+const recheckedOnDec14 = new Set();
 const recheckedOnDec11 = new Set();
 const recheckedOnDec15 = new Set([
   "rocking-h-dumpsters",
   "bin-there-dump-that-aggieland",
-  "aggieland-dumpster-rentals",
 ]);
 const recheckedOnDec10 = new Set();
 
@@ -107,6 +108,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec15.has(company.id)) expectedChecked = "2026-12-15";
     if (recheckedOnDec16.has(company.id)) expectedChecked = "2026-12-16";
     if (recheckedOnDec17.has(company.id)) expectedChecked = "2026-12-17";
+    if (recheckedOnDec18.has(company.id)) expectedChecked = "2026-12-18";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -696,7 +698,7 @@ test("Iola lists only companies whose own pages name the town", async () => {
   assert.equal(city.order, 3);
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /Dec 15, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -776,7 +778,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /Dec 15, 2026/);
   assert.match(city.summary, /Dec 16, 2026/);
   assert.match(city.summary, /Dec 17, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -801,7 +803,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   );
   const only = companies.find((company) => company.id === "only-1-rentals");
   assert.equal(only.data.phone, "936-825-2444");
-  assert.equal(only.data.checked, "2026-12-14");
+  assert.equal(only.data.checked, "2026-12-18");
   assert.deepEqual(only.data.cities, ["navasota"]);
   assert.deepEqual(
     only.data.offers.map((offer) => [
@@ -839,7 +841,7 @@ test("Caldwell lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 17, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.match(city.summary, /Dec 16, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -878,7 +880,7 @@ test("Brenham lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 13, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.match(city.summary, /Dec 15, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -1497,7 +1499,7 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 15, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.match(city.summary, /Dec 17, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -1532,9 +1534,9 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.equal(pronto.data.cities.includes("hearne"), false);
   assert.equal(only.data.cities.includes("hearne"), false);
   assert.equal(bvr.data.checked, "2026-12-17");
-  assert.equal(only.data.checked, "2026-12-14");
+  assert.equal(only.data.checked, "2026-12-18");
   const tcw = companies.find((company) => company.id === "texas-commercial-waste");
-  assert.equal(tcw.data.checked, "2026-12-14");
+  assert.equal(tcw.data.checked, "2026-12-18");
   for (const offer of bvr.data.offers) {
     assert.equal(offer.price, null);
     assert.equal(offer.status, "quote");
@@ -1543,7 +1545,7 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   for (const offer of [...tcw.data.offers, ...only.data.offers]) {
     assert.equal(offer.price, null);
     assert.equal(offer.status, "quote");
-    assert.equal(offer.checked, "2026-12-14");
+    assert.equal(offer.checked, "2026-12-18");
   }
   const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
   const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
@@ -1560,7 +1562,7 @@ test("Madisonville lists only companies whose own pages name the town", async ()
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 15, 2026/);
-  assert.match(city.summary, /Dec 14, 2026/);
+  assert.match(city.summary, /Dec 18, 2026/);
   assert.match(city.summary, /Dec 17, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -1596,11 +1598,10 @@ test("Madisonville lists only companies whose own pages name the town", async ()
   assert.equal(pronto.data.cities.includes("madisonville"), false);
   assert.equal(only.data.cities.includes("madisonville"), false);
   assert.equal(bin.data.cities.includes("madisonville"), false);
-  assert.equal(aggieland.data.checked, "2026-12-15");
+  assert.equal(aggieland.data.checked, "2026-12-18");
   assert.equal(bin.data.checked, "2026-12-15");
-  for (const offer of [...aggieland.data.offers, ...bin.data.offers]) {
-    assert.equal(offer.checked, "2026-12-15");
-  }
+  for (const offer of aggieland.data.offers) assert.equal(offer.checked, "2026-12-18");
+  for (const offer of bin.data.offers) assert.equal(offer.checked, "2026-12-15");
   const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
   const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
   assert.match(header, /\/cities\/madisonville/);
@@ -1748,4 +1749,78 @@ test("the Dec 17 recheck kept the same prices and the per-day guide divides publ
   assert.match(footer, /\/guides\/price-per-day-published-dumpster-rental/);
   assert.match(cities, /\/guides\/price-per-day-published-dumpster-rental/);
   assert.match(companyPage, /\/guides\/price-per-day-published-dumpster-rental/);
+});
+
+test("the Dec 18 recheck kept the same prices and the call for quote guide lists those rows", async () => {
+  for (const id of recheckedOnDec18) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-18");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-18");
+  }
+  const aggieland = companies.find((company) => company.id === "aggieland-dumpster-rentals");
+  assert.deepEqual(
+    aggieland.data.offers.map((offer) => [offer.daysIncluded, offer.price, offer.includedTons, offer.perTon]),
+    [
+      [1, 300, 2, 50],
+      [2, 350, 2, 50],
+      [3, 400, 2, 50],
+      [7, 450, 2, 50],
+    ],
+  );
+  const only = companies.find((company) => company.id === "only-1-rentals");
+  for (const offer of only.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.daysIncluded, 14);
+    assert.equal(offer.includedTons, 4);
+    assert.equal(offer.status, "quote");
+  }
+  const tcw = companies.find((company) => company.id === "texas-commercial-waste");
+  assert.deepEqual(
+    tcw.data.offers.map((offer) => offer.sizeYards),
+    [20, 30, 40],
+  );
+  const quoteIds = [
+    "bin-there-dump-that-aggieland",
+    "bvr-waste-and-recycling",
+    "cti-response",
+    "only-1-rentals",
+    "pronto-services",
+    "texas-commercial-waste",
+    "texas-disposal-systems",
+  ];
+  const rows = selectOffers(companies, {
+    companies: quoteIds.join(","),
+    quotesOnly: true,
+    product: "rental",
+  });
+  assert.equal(rows.length, 24);
+  assert.equal(rows.every((row) => row.offer.price == null && row.offer.status === "quote"), true);
+  const guide = await readFile(
+    path.resolve("src/content/guides/call-for-quote-dumpster-companies-what-to-ask.mdx"),
+    "utf8",
+  );
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  const cities = await readFile(path.resolve("src/pages/cities/[slug].astro"), "utf8");
+  const companyPage = await readFile(path.resolve("src/pages/companies/[slug].astro"), "utf8");
+  assert.match(guide, /title: What to ask a call for quote dumpster company/);
+  assert.match(guide, /quotesOnly: true/);
+  assert.match(guide, /order: 21/);
+  assert.match(guide, /featured: true/);
+  assert.match(guide, /updated: "2026-12-18"/);
+  assert.match(guide, /14 days/);
+  assert.match(guide, /4 tons/);
+  assert.match(guide, /936-825-2444/);
+  assert.match(guide, /\$100 off/);
+  assert.match(guide, /not a rental price/);
+  assert.match(guide, /Dec 18, 2026/);
+  const allowed = new Set([50, 100, 125, 300, 350, 400, 450]);
+  for (const match of guide.matchAll(/\$(\d+)/g)) {
+    assert.equal(allowed.has(Number(match[1])), true, `unexpected dollar amount ${match[1]}`);
+  }
+  assert.equal(guide.includes("\u2014") || guide.includes("\u2013"), false);
+  assert.match(header, /\/guides\/call-for-quote-dumpster-companies-what-to-ask/);
+  assert.match(footer, /\/guides\/call-for-quote-dumpster-companies-what-to-ask/);
+  assert.match(cities, /\/guides\/call-for-quote-dumpster-companies-what-to-ask/);
+  assert.match(companyPage, /\/guides\/call-for-quote-dumpster-companies-what-to-ask/);
 });
