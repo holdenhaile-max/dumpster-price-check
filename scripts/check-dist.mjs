@@ -65,6 +65,7 @@ const required = [
   path.join("guides", "extra-fees-tires-freon-swaps-and-travel", "index.html"),
   path.join("guides", "10-day-dumpster-prices", "index.html"),
   path.join("guides", "price-per-day-published-dumpster-rental", "index.html"),
+  path.join("guides", "call-for-quote-dumpster-companies-what-to-ask", "index.html"),
   about,
 ];
 
@@ -154,6 +155,7 @@ for (const rel of required) {
     ["Dec 15, 2026", "2026-12-15"],
     ["Dec 16, 2026", "2026-12-16"],
     ["Dec 17, 2026", "2026-12-17"],
+    ["Dec 18, 2026", "2026-12-18"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -208,9 +210,12 @@ for (const phrase of [
   "4 tons limit",
   "7 days, typical",
   "Not listed",
-  'datetime="2026-12-14"',
+  'datetime="2026-12-18"',
 ]) {
   if (!includedHtml.includes(phrase)) problems.push(`What's included page is missing ${phrase}`);
+}
+if (includedHtml.includes('datetime="2026-12-14"')) {
+  problems.push("What's included page still shows the Dec 14 checked date");
 }
 if (!includedHtml.includes(`${normalized}/guides/whats-included-dumpster-rental/`)) {
   problems.push("What's included page is missing its own nav link");
@@ -231,9 +236,12 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
   'datetime="2026-12-16"',
-  'datetime="2026-12-14"',
+  'datetime="2026-12-18"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
+}
+if (materialsHtml.includes('datetime="2026-12-14"')) {
+  problems.push("What can go in page still shows the Dec 14 checked date");
 }
 if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster/`)) {
   problems.push("What can go in page is missing its own nav link");
@@ -281,8 +289,11 @@ for (const id of ["bcs-junk-removal"]) {
 
 {
   const html = must(path.join("companies", "aggieland-dumpster-rentals", "index.html"));
-  if (!html.includes('datetime="2026-12-15"')) {
-    problems.push("aggieland-dumpster-rentals is missing the Dec 15 checked date");
+  if (!html.includes('datetime="2026-12-18"')) {
+    problems.push("aggieland-dumpster-rentals is missing the Dec 18 checked date");
+  }
+  if (html.includes('datetime="2026-12-15"')) {
+    problems.push("aggieland-dumpster-rentals still shows the Dec 15 checked date");
   }
   if (html.includes('datetime="2026-12-12"')) {
     problems.push("aggieland-dumpster-rentals still shows the Dec 12 checked date");
@@ -299,8 +310,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 for (const id of ["texas-commercial-waste"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-14"')) {
-    problems.push(`${id} is missing the Dec 14 checked date`);
+  if (!html.includes('datetime="2026-12-18"')) {
+    problems.push(`${id} is missing the Dec 18 checked date`);
+  }
+  if (html.includes('datetime="2026-12-14"')) {
+    problems.push(`${id} still shows the Dec 14 checked date`);
   }
   if (html.includes('datetime="2026-12-10"')) {
     problems.push(`${id} still shows the Dec 10 checked date`);
@@ -479,8 +493,11 @@ if (rocking.includes('datetime="2026-12-04"')) {
   problems.push("rocking-h-dumpsters still shows the Dec 4 checked date");
 }
 const only1 = must(path.join("companies", "only-1-rentals", "index.html"));
-for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-14"']) {
+for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-18"']) {
   if (!only1.includes(phrase)) problems.push(`Only 1 Rentals page is missing ${phrase}`);
+}
+if (only1.includes('datetime="2026-12-14"')) {
+  problems.push("only-1-rentals still shows the Dec 14 checked date");
 }
 if (only1.includes('datetime="2026-12-11"')) {
   problems.push("only-1-rentals still shows the Dec 11 checked date");
@@ -580,6 +597,9 @@ if (!sitemap.includes("/guides/10-day-dumpster-prices/")) {
 if (!sitemap.includes("/guides/price-per-day-published-dumpster-rental/")) {
   problems.push("Sitemap is missing the price per day guide");
 }
+if (!sitemap.includes("/guides/call-for-quote-dumpster-companies-what-to-ask/")) {
+  problems.push("Sitemap is missing the call for quote guide");
+}
 if (!sitemap.includes("/cities/iola/")) {
   problems.push("Sitemap is missing the Iola city page");
 }
@@ -609,7 +629,7 @@ for (const phrase of [
   "BVR Waste and Recycling",
   "Texas Commercial Waste",
   "Dec 15, 2026",
-  "Dec 14, 2026",
+  "Dec 18, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -628,7 +648,7 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Dec 16, 2026",
-  "Dec 14, 2026",
+  "Dec 18, 2026",
   "Dec 17, 2026",
   "BVR Waste and Recycling",
 ]) {
@@ -649,7 +669,7 @@ for (const phrase of [
   "Call for quote",
   "select areas",
   "Dec 17, 2026",
-  "Dec 14, 2026",
+  "Dec 18, 2026",
   "Dec 16, 2026",
   "Texas Commercial Waste",
   "CTI Response",
@@ -678,7 +698,7 @@ for (const phrase of [
   "Call for quote",
   "Dec 13, 2026",
   "Dec 15, 2026",
-  "Dec 14, 2026",
+  "Dec 18, 2026",
   "BCS Junk Removal",
   "CTI Response",
   "BVR Waste and Recycling",
@@ -711,6 +731,7 @@ for (const phrase of [
   "Dec 14, 2026",
   "Dec 15, 2026",
   "Dec 17, 2026",
+  "Dec 18, 2026",
   "Rocking H Dumpsters",
   "CTI Response",
   "Texas Commercial Waste",
@@ -741,7 +762,7 @@ for (const phrase of [
   "$595",
   "Call for quote",
   "Dec 15, 2026",
-  "Dec 14, 2026",
+  "Dec 18, 2026",
   "Dec 17, 2026",
   "Rocking H Dumpsters",
   "CTI Response",
@@ -1093,6 +1114,39 @@ if (!perDayHtml.includes(`${normalized}/guides/price-per-day-published-dumpster-
 }
 if (perDayHtml.includes("\u2014") || perDayHtml.includes("\u2013")) {
   problems.push("Price per day page contains a dash that is not a hyphen");
+}
+
+const askQuote = path.join("guides", "call-for-quote-dumpster-companies-what-to-ask", "index.html");
+const askQuoteHtml = must(askQuote);
+for (const phrase of [
+  "Call for quote rentals. No dollar price is published.",
+  "A day count or a weight limit is published. The dollar price is not.",
+  "14 days",
+  "4 tons included",
+  "936-825-2444",
+  "979-314-3238",
+  "$100 off",
+  "not a rental price",
+  "does not estimate a base rate",
+  "Dec 18, 2026",
+  "Dec 17, 2026",
+  "Dec 16, 2026",
+  "Dec 15, 2026",
+  'datetime="2026-12-18"',
+  'datetime="2026-12-17"',
+  'datetime="2026-12-16"',
+  'datetime="2026-12-15"',
+]) {
+  if (!askQuoteHtml.includes(phrase)) problems.push(`Call for quote page is missing ${phrase}`);
+}
+if (!askQuoteHtml.includes(`${normalized}/guides/call-for-quote-dumpster-companies-what-to-ask/`)) {
+  problems.push("Call for quote page is missing its own nav link");
+}
+if (askQuoteHtml.includes("\u2014") || askQuoteHtml.includes("\u2013")) {
+  problems.push("Call for quote page contains a dash that is not a hyphen");
+}
+if (askQuoteHtml.includes('datetime="2026-12-14"')) {
+  problems.push("Call for quote page still shows the Dec 14 checked date");
 }
 
 if (problems.length) {
