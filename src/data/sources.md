@@ -641,3 +641,33 @@ No new city page was added. A town page needs two companies that publish a dolla
 - Anderson: Texas Commercial Waste names it and publishes no dollar price. BVR Waste and Recycling was not re-read. Its price file stays 2026-12-17 and names Anderson with no dollar price. No priced company in these files names Anderson.
 
 The new page is the call for quote guide at /guides/call-for-quote-dumpster-companies-what-to-ask/. It lists the seven companies that do not publish a dollar rental price, the sizes and terms each page does print, and the questions to ask before booking. Only 1 Rentals still states 14 days and 4 tons. The page does not estimate a rental price.
+
+## Recheck on 2026-12-19
+
+Bin There Dump That Aggieland and Rocking H Dumpsters were the companies still dated 2026-12-15. BCS Junk Removal was the next oldest price file, dated 2026-12-16. No dollar amount changed. Their dumpster checked dates moved to 2026-12-19. Every page that was used for a stored dumpster number was read, so none of these three was marked unverified. The BCS junk removal pricing page was not re-read, so that checked date stays 2026-12-16.
+
+- Bin There Dump That Aggieland rates page, https://www.bintheredumpthat.com/aggieland-dumpster-rentals/bin-rates-sizes/: still says to contact them for a personalized quote. No dollar rate is published. The sizes are still 4, 6, 10, 15, and 20 yards, with the same printed dimensions. The FAQ on that page still says a typical rental is 7 days. The phone on the page is still 346-742-1020.
+- Bin There Dump That Aggieland homepage, https://www.bintheredumpthat.com/aggieland-dumpster-rentals/: call buttons still list 346-742-1020. The business details still list 346-590-7202. The address is still 41900 N. MIll Drive, Magnolia, Texas 77354. The areas list still names Brenham, Hempstead, Huntsville, Navasota, Somerville, and Caldwell. No dollar price was in the fetched text.
+- Bin There Dump That Aggieland Somerville page, https://www.bintheredumpthat.com/aggieland-dumpster-rentals/service-areas/somerville/: names Somerville and lists 4, 6, 10, 15, and 20 yard bins. It does not print a dollar price.
+- Rocking H homepage, https://www.rockinghdumpsters.com/: the service area list still includes Franklin, Calvert, Hearne, Bryan, Iola, College Station, and Madisonville. It does not name Somerville.
+- Rocking H 10-yard item page, https://www.rockinghdumpsters.com/items/10_yard_dumpster_(10_day)/: still $295, up to 10 days, then $5 per day, and $32 or $73 per ton. Tires are still $10 to $25 each. Appliances with Freon are still $20 each.
+- Rocking H 20-yard item page, https://www.rockinghdumpsters.com/items/20_yard_dumpster_(10_day)/: still $395, up to 10 days, then $5 per day, and $32 or $73 per ton.
+- Rocking H 30-yard item page, https://www.rockinghdumpsters.com/items/30_yard_dumpster_(10_day)/: still $495, up to 10 days, then $5 per day, and $32 or $73 per ton.
+- Rocking H 40-yard item page, https://www.rockinghdumpsters.com/items/40_yard_dumpster/: still $595, up to 10 days, then $5 per day, and $32 or $73 per ton. It still says please call for availability. That line was not added to the price file.
+- BCS dumpster page, https://bcsjunkremoval.com/dumpster-rental-service: still a 15-yard at $380 for 3 days and $420 for 7 days. The dump fee is still $60 per ton. Included tons, an extra day fee, a delivery fee, and tax are still not published.
+- BCS terms, https://bcsjunkremoval.com/terms-conditions: still names College Station, Bryan, Navasota, Brenham, Caldwell, Somerville, and Iola. The dumpster prices on that page are still $380 and $420, with a $60 per ton dump fee.
+
+A city page was added because at least one company that names Somerville publishes a dollar rental price on its own page. The new page is /cities/somerville/.
+
+- BCS Junk Removal names Somerville on the terms page and publishes $380 and $420. That is the priced company. The dumpster page prices match. No separate Somerville rate is printed.
+- Bin There Dump That Aggieland names Somerville on the homepage and on the Somerville service-area page. It still publishes no dollar price. That checked date is 2026-12-19.
+- BVR Waste and Recycling names Somerville in the areas menu on the residential page and the commercial page. The Somerville page, https://www.bvrwasteandrecycling.com/somerville, lists 20, 30, and 40 yard roll-offs and does not print a dollar price. The price file stays 2026-12-17.
+- Texas Commercial Waste homepage, https://www.texascommercialwaste.com/: still names Somerville under Burleson County. The fetched text has no dollar amount. The price file stays 2026-12-18.
+- Waste Falcon Somerville URL, https://wastefalcon.com/services/roll-off-dumpster-rental/somerville/: returned page not found. The homepage names Burleson County and does not name Somerville. A county is not stored as the city. The booking price was not copied onto Somerville.
+- Rocking H Dumpsters does not name Somerville. Those prices were not copied onto this page.
+- CTI Response, https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/: the areas list does not name Somerville. The price file stays 2026-12-17.
+- Aggieland FAQ, https://aggielanddumpsters.com/faqs/: still serves Brazos, Grimes, and Robertson counties. It does not name Somerville. A county is not stored as the city. The price file stays 2026-12-18.
+- Pronto Services residential page does not name Somerville. The price file stays 2026-12-17.
+- Texas Disposal Systems College Station page names Snook and select areas of Navasota and Caldwell. It does not name Somerville. The price file stays 2026-12-16.
+- Only 1 Rentals names Grimes and surrounding counties, including Washington. It does not name Somerville. A county is not stored as the city. The price file stays 2026-12-18.
+- Dillo Disposal, https://www.dillodisposal.com/, names Somerville and lists 20, 30, and 40 yard roll-offs. The fetched text has no dollar amount, so the company is not in the price files.
