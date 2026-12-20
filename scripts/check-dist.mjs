@@ -48,6 +48,7 @@ const required = [
   path.join("cities", "bryan", "index.html"),
   path.join("cities", "brenham", "index.html"),
   path.join("cities", "somerville", "index.html"),
+  path.join("cities", "franklin", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
   largeSizes,
   week,
@@ -80,8 +81,8 @@ for (const rel of required) {
     problems.push(`${rel} contains a dash that is not a hyphen`);
   }
   if (rel === weekend) {
-    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-16"')) {
-      problems.push(`${rel} is missing the Dec 16 checked date`);
+    if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-20"')) {
+      problems.push(`${rel} is missing the Dec 20 checked date`);
     }
     if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-19"')) {
       problems.push(`${rel} is missing the Dec 19 checked date`);
@@ -89,8 +90,8 @@ for (const rel of required) {
     continue;
   }
   if (rel === week) {
-    if (!html.includes("Dec 16, 2026") || !html.includes('datetime="2026-12-16"')) {
-      problems.push(`${rel} is missing the Dec 16 checked date`);
+    if (!html.includes("Dec 20, 2026") || !html.includes('datetime="2026-12-20"')) {
+      problems.push(`${rel} is missing the Dec 20 checked date`);
     }
     if (!html.includes("Dec 17, 2026") || !html.includes('datetime="2026-12-17"')) {
       problems.push(`${rel} is missing the Dec 17 checked date`);
@@ -158,6 +159,7 @@ for (const rel of required) {
     ["Dec 17, 2026", "2026-12-17"],
     ["Dec 18, 2026", "2026-12-18"],
     ["Dec 19, 2026", "2026-12-19"],
+    ["Dec 20, 2026", "2026-12-20"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -237,7 +239,7 @@ for (const phrase of [
   "appliances with Freon removed",
   "BVR Waste and Recycling",
   "asbestos, batteries, and flammable liquids",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
   'datetime="2026-12-18"',
 ]) {
   if (!materialsHtml.includes(phrase)) problems.push(`What can go in page is missing ${phrase}`);
@@ -272,8 +274,11 @@ for (const id of ["bcs-junk-removal"]) {
 }
 {
   const html = must(path.join("companies", "waste-falcon", "index.html"));
-  if (!html.includes('datetime="2026-12-16"')) {
-    problems.push("waste-falcon is missing the Dec 16 checked date");
+  if (!html.includes('datetime="2026-12-20"')) {
+    problems.push("waste-falcon is missing the Dec 20 checked date");
+  }
+  if (html.includes('datetime="2026-12-16"')) {
+    problems.push("waste-falcon still shows the Dec 16 checked date");
   }
   if (html.includes('datetime="2026-12-12"')) {
     problems.push("waste-falcon still shows the Dec 12 checked date");
@@ -344,8 +349,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
 {
   const id = "texas-disposal-systems";
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-16"')) {
-    problems.push(`${id} is missing the Dec 16 checked date`);
+  if (!html.includes('datetime="2026-12-20"')) {
+    problems.push(`${id} is missing the Dec 20 checked date`);
+  }
+  if (html.includes('datetime="2026-12-16"')) {
+    problems.push(`${id} still shows the Dec 16 checked date`);
   }
   if (html.includes('datetime="2026-12-12"')) {
     problems.push(`${id} still shows the Dec 12 checked date`);
@@ -370,8 +378,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
   }
 }
 const bvrPage = must(path.join("companies", "bvr-waste-and-recycling", "index.html"));
-for (const phrase of ["14 yard", "6 pickup loads", "8 pickup loads", "14 pickup loads", "16 pickup loads", 'datetime="2026-12-17"', "Call for quote"]) {
+for (const phrase of ["14 yard", "6 pickup loads", "8 pickup loads", "14 pickup loads", "16 pickup loads", 'datetime="2026-12-20"', "Call for quote"]) {
   if (!bvrPage.includes(phrase)) problems.push(`BVR page is missing ${phrase}`);
+}
+if (bvrPage.includes('datetime="2026-12-17"')) {
+  problems.push("bvr-waste-and-recycling still shows the Dec 17 checked date");
 }
 if (bvrPage.includes('datetime="2026-12-14"')) {
   problems.push("bvr-waste-and-recycling still shows the Dec 14 checked date");
@@ -542,7 +553,7 @@ for (const phrase of [
   "does not guess",
   "Included tons are not listed",
   "8,000 lbs",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!tonsHtml.includes(phrase)) problems.push(`Ton fee page is missing ${phrase}`);
 }
@@ -632,6 +643,9 @@ if (!sitemap.includes("/cities/madisonville/")) {
 if (!sitemap.includes("/cities/somerville/")) {
   problems.push("Sitemap is missing the Somerville city page");
 }
+if (!sitemap.includes("/cities/franklin/")) {
+  problems.push("Sitemap is missing the Franklin city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -644,6 +658,7 @@ for (const phrase of [
   "Texas Commercial Waste",
   "Dec 19, 2026",
   "Dec 18, 2026",
+  "Dec 20, 2026",
 ]) {
   if (!iolaHtml.includes(phrase)) problems.push(`Iola page is missing ${phrase}`);
 }
@@ -661,7 +676,7 @@ for (const phrase of [
   "4 tons included",
   "14 days",
   "select areas",
-  "Dec 16, 2026",
+  "Dec 20, 2026",
   "Dec 18, 2026",
   "Dec 17, 2026",
   "BVR Waste and Recycling",
@@ -684,7 +699,7 @@ for (const phrase of [
   "select areas",
   "Dec 17, 2026",
   "Dec 18, 2026",
-  "Dec 16, 2026",
+  "Dec 20, 2026",
   "Texas Commercial Waste",
   "CTI Response",
 ]) {
@@ -713,6 +728,7 @@ for (const phrase of [
   "Dec 17, 2026",
   "Dec 19, 2026",
   "Dec 18, 2026",
+  "Dec 20, 2026",
   "BCS Junk Removal",
   "CTI Response",
   "BVR Waste and Recycling",
@@ -810,7 +826,7 @@ for (const phrase of [
   "$42 per ton",
   "Call for quote",
   "does not guess",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!projectHtml.includes(phrase)) problems.push(`Project size page is missing ${phrase}`);
 }
@@ -833,7 +849,7 @@ for (const phrase of [
   "no checked rental price",
   "979-775-7171",
   "979-321-4123",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
   '"2026-11-27"',
 ]) {
   if (!placementHtml.includes(phrase)) problems.push(`Placement page is missing ${phrase}`);
@@ -853,7 +869,7 @@ for (const phrase of [
   "does not list a 40-yard",
   "8,000-12,000 lbs",
   "12,000-16,000 lbs",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!largeHtml.includes(phrase)) problems.push(`30 vs 40 page is missing ${phrase}`);
 }
@@ -877,7 +893,7 @@ for (const phrase of [
   "does not add $8 to $425",
   "Dec 8, 2026",
   "Dec 5, 2026",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!extraDayHtml.includes(phrase)) problems.push(`Extra day page is missing ${phrase}`);
 }
@@ -900,7 +916,7 @@ for (const phrase of [
   "does not divide those prices by 20",
   "Dec 6, 2026",
   "Dec 8, 2026",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!perYardHtml.includes(phrase)) problems.push(`Price per yard page is missing ${phrase}`);
 }
@@ -932,7 +948,7 @@ for (const phrase of [
   "Dec 8, 2026",
   "Dec 9, 2026",
   'datetime="2026-12-19"',
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!trailerHtml.includes(phrase)) problems.push(`Dump trailer vs roll-off page is missing ${phrase}`);
 }
@@ -963,8 +979,8 @@ for (const phrase of [
   "Dec 5, 2026",
   "Dec 9, 2026",
   "Dec 13, 2026",
-  'datetime="2026-12-16"',
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
+  'datetime="2026-12-20"',
 ]) {
   if (!deliveryHtml.includes(phrase)) problems.push(`Delivery speed page is missing ${phrase}`);
 }
@@ -999,7 +1015,7 @@ for (const phrase of [
   "Dec 9, 2026",
   "Dec 8, 2026",
   "Dec 7, 2026",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
 ]) {
   if (!lengthHtml.includes(phrase)) problems.push(`Box length page is missing ${phrase}`);
 }
@@ -1090,7 +1106,7 @@ for (const phrase of [
   "page not found",
   "Dec 16, 2026",
   "Dec 15, 2026",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
   'datetime="2026-12-19"',
 ]) {
   if (!tenDayHtml.includes(phrase)) problems.push(`10-day page is missing ${phrase}`);
@@ -1118,7 +1134,7 @@ for (const phrase of [
   "Dec 17, 2026",
   "Dec 16, 2026",
   "Dec 15, 2026",
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
   'datetime="2026-12-19"',
 ]) {
   if (!perDayHtml.includes(phrase)) problems.push(`Price per day page is missing ${phrase}`);
@@ -1148,7 +1164,7 @@ for (const phrase of [
   "Dec 15, 2026",
   'datetime="2026-12-18"',
   'datetime="2026-12-17"',
-  'datetime="2026-12-16"',
+  'datetime="2026-12-20"',
   'datetime="2026-12-19"',
 ]) {
   if (!askQuoteHtml.includes(phrase)) problems.push(`Call for quote page is missing ${phrase}`);
@@ -1175,7 +1191,7 @@ for (const phrase of [
   "Call for quote",
   "Dec 19, 2026",
   "Dec 18, 2026",
-  "Dec 17, 2026",
+  "Dec 20, 2026",
   "BCS Junk Removal",
   "Bin There Dump That Aggieland",
   "BVR Waste and Recycling",
@@ -1196,6 +1212,40 @@ if (
   somervilleHtml.includes("Texas Disposal Systems</a>")
 ) {
   problems.push("Somerville page lists a company that does not name the city");
+}
+
+const franklinHtml = must(path.join("cities", "franklin", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Franklin",
+  "$295",
+  "$395",
+  "$495",
+  "$595",
+  "Call for quote",
+  "Dec 20, 2026",
+  "Dec 19, 2026",
+  "Dec 18, 2026",
+  "Dec 17, 2026",
+  "Rocking H Dumpsters",
+  "CTI Response",
+  "Texas Commercial Waste",
+]) {
+  if (!franklinHtml.includes(phrase)) problems.push(`Franklin page is missing ${phrase}`);
+}
+if (franklinHtml.includes("\u2014") || franklinHtml.includes("\u2013")) {
+  problems.push("Franklin page contains a dash that is not a hyphen");
+}
+if (
+  franklinHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  franklinHtml.includes("BCS Junk Removal</a>") ||
+  franklinHtml.includes("Waste Falcon</a>") ||
+  franklinHtml.includes("BVR Waste and Recycling</a>") ||
+  franklinHtml.includes("Pronto Services</a>") ||
+  franklinHtml.includes("Only 1 Rentals</a>") ||
+  franklinHtml.includes("Bin There Dump That Aggieland</a>") ||
+  franklinHtml.includes("Texas Disposal Systems</a>")
+) {
+  problems.push("Franklin page lists a company that does not name the city");
 }
 
 if (problems.length) {
