@@ -698,3 +698,25 @@ A city page was added because at least one company that names Franklin publishes
 - Pronto Services residential page does not name Franklin. The price file stays 2026-12-17.
 - Only 1 Rentals names Grimes and surrounding counties. It does not name Franklin. A county is not stored as the city. The price file stays 2026-12-18.
 - Texas Disposal Systems does not name Franklin.
+
+## Recheck on 2026-12-21
+
+CTI Response and Pronto Services were the companies still dated 2026-12-17. Aggieland Dumpster Rentals was next, dated 2026-12-18, ahead of Only 1 Rentals and Texas Commercial Waste only because the name comes first. No dollar amount changed. Their checked dates moved to 2026-12-21. Every page that was used for a stored number was read, so none of these three was marked unverified. CTI returned HTTP 200. Pronto returned HTTP 200. Aggieland returned HTTP 403 to curl. A web fetch of the same URL returned the page. No dollar sign was in the fetched text of the CTI page or the Pronto page.
+
+- CTI Response, https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/: still lists 10, 20, 30, and 40 yard roll-off boxes, same-day delivery when available, and 24/7 dispatch. The fetched text has no dollar amount. The areas list still names Bryan and College Station, Hearne and Franklin, Navasota and Brenham, Caldwell and Madisonville, and Hempstead. It does not name Calvert.
+- Pronto Services, https://www.prontoservices.net/dumpsters/residential-dumpster-rental: still lists a 20-yard, a 30-yard, and a 40-yard, with weight limits of 8,000 lbs, 10,000 lbs, and 12,000 lbs. The fetched text has no dollar amount. The service areas are still Bryan and Huntsville. It does not name Calvert.
+- Aggieland Dumpster Rentals, https://aggielanddumpsters.com/: still $300 plus tax for 1 day, $350 plus tax for 2 days, $400 plus tax for 3 days, and $450 plus tax for 7 days. Each rate still includes 2 tons. Extra weight is still $50 per ton over 2 tons. A mid-rental swap out is still $125. The FAQ, https://aggielanddumpsters.com/faqs/, still serves Brazos, Grimes, and Robertson counties. It does not name Calvert. A county is not stored as the city.
+
+A city page was added because at least one company that names Calvert publishes a dollar rental price on its own page. The new page is /cities/calvert/.
+
+- Rocking H Dumpsters is based in Franklin. The homepage, https://www.rockinghdumpsters.com/, and the service area page, https://www.rockinghdumpsters.com/service_area/, list Calvert. The Calvert page, https://www.rockinghdumpsters.com/dumpster-rental-calvert-tx/, returned HTTP 200, names Calvert, lists 10, 20, and 30 yard buttons, and does not print a dollar price. The item pages were read again on Dec 21, 2026. They still list $295, $395, $495, and $595, each up to 10 days, then $5 per day, with tonnage $32 or $73 per ton. The 40-yard still says please call for availability. The prices matched, so the price file stays 2026-12-19.
+- Texas Commercial Waste homepage, https://www.texascommercialwaste.com/: names Calvert under Robertson County. The fetched text has no dollar amount. The price file stays 2026-12-18.
+- CTI Response does not name Calvert. The price file moved to 2026-12-21 on this recheck.
+- Waste Falcon homepage, https://wastefalcon.com/: curl returned HTTP 403. A web fetch of the same URL returned the page. It names College Station, Bryan, Navasota, Hearne, Brenham, Madisonville, Cameron, Rockdale, Caldwell, and nearby towns and counties. It does not name Calvert. The Calvert URL, https://wastefalcon.com/services/roll-off-dumpster-rental/calvert/, returned page not found. The Hearne page, https://wastefalcon.com/services/roll-off-dumpster-rental/hearne/, says also serving nearby Calvert and Mumford, and it says to call for a quote. It does not print a dollar rental price. The booking price was not copied onto Calvert.
+- Bin There Dump That Aggieland homepage, https://www.bintheredumpthat.com/aggieland-dumpster-rentals/: does not name Calvert.
+- BVR residential and commercial pages do not name Calvert. The Calvert URL, https://www.bvrwasteandrecycling.com/calvert, returned page not found.
+- Aggieland FAQ does not name Calvert. A county is not stored as the city.
+- BCS terms, https://bcsjunkremoval.com/terms-conditions: curl returned HTTP 403. A web fetch of the same URL returned the page. It still names College Station, Bryan, Navasota, Brenham, Caldwell, Somerville, and Iola. It does not name Calvert. The price file stays 2026-12-19.
+- Pronto Services residential page does not name Calvert. The price file moved to 2026-12-21 on this recheck.
+- Only 1 Rentals names Grimes and surrounding counties. It does not name Calvert. A county is not stored as the city. The price file stays 2026-12-18.
+- Texas Disposal Systems, https://www.texasdisposal.com/roll-off-dumpster-rental-college-station/: curl returned HTTP 403. A web fetch of the same URL returned the page. It does not name Calvert. The price file stays 2026-12-20.
