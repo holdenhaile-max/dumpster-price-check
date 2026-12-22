@@ -720,3 +720,25 @@ A city page was added because at least one company that names Calvert publishes 
 - Pronto Services residential page does not name Calvert. The price file moved to 2026-12-21 on this recheck.
 - Only 1 Rentals names Grimes and surrounding counties. It does not name Calvert. A county is not stored as the city. The price file stays 2026-12-18.
 - Texas Disposal Systems, https://www.texasdisposal.com/roll-off-dumpster-rental-college-station/: curl returned HTTP 403. A web fetch of the same URL returned the page. It does not name Calvert. The price file stays 2026-12-20.
+
+## Recheck on 2026-12-22
+
+Only 1 Rentals and Texas Commercial Waste were the companies still dated 2026-12-18. BCS Junk Removal was next, dated 2026-12-19, ahead of Rocking H Dumpsters and Bin There Dump That Aggieland only because the name comes first. No dollar amount changed. Their dumpster checked dates moved to 2026-12-22. Every page that was used for a stored number was read, so none of these three was marked unverified. The BCS junk removal checked date stays 2026-12-16, because that pricing page was not re-read.
+
+- Only 1 Rentals, https://www.only1rentals.com/roll-off-dumpsters/: still lists a 30-yard and a 40-yard, a standard rental of 14 days, and 4 tons included. No dollar price is published. Those rows stay Call for quote.
+- Texas Commercial Waste homepage, https://www.texascommercialwaste.com/: still names Bremond under Robertson County. The roll-off page, https://www.texascommercialwaste.com/roll-off-containers, still lists 20, 30, and 40 cubic yard open top boxes. No dollar price is published. Those rows stay Call for quote.
+- BCS Junk Removal, https://bcsjunkremoval.com/dumpster-rental-service: still $380 for a 15-yard 3-day rental and $420 for a 15-yard 7-day rental. The dump fee is still $60 per ton.
+
+A city page was added because at least one company that names Bremond publishes a dollar rental price on its own page. The new page is /cities/bremond/.
+
+- Rocking H Dumpsters is based in Franklin. The homepage, https://www.rockinghdumpsters.com/, and the service area page, https://www.rockinghdumpsters.com/service_area/, list Bremond. The Bremond page, https://www.rockinghdumpsters.com/dumpster-rental-bremond-tx/, returned HTTP 200, names Bremond, lists 10, 20, and 30 yard buttons, and does not print a dollar price. The item pages were read again on Dec 22, 2026. They still list $295, $395, $495, and $595, each up to 10 days, then $5 per day, with tonnage $32 or $73 per ton. The 40-yard still says please call for availability. The prices matched, so the price file stays 2026-12-19.
+- Texas Commercial Waste homepage, https://www.texascommercialwaste.com/: names Bremond under Robertson County. The fetched text has no dollar amount. The price file moved to 2026-12-22 on this recheck.
+- CTI Response, https://ctisvc.com/roll-off-dumpster-rental-bryan-college-station-tx/: the areas list names Bryan and College Station, Hearne and Franklin, Navasota and Brenham, Caldwell and Madisonville, and Hempstead. It does not name Bremond. The price file stays 2026-12-21.
+- Waste Falcon homepage, https://wastefalcon.com/: curl returned HTTP 403. A web fetch of the same URL returned the page. It names College Station, Bryan, Navasota, Hearne, Brenham, Madisonville, Cameron, Rockdale, Caldwell, and nearby towns and counties. It does not name Bremond. The Bremond URL, https://wastefalcon.com/services/roll-off-dumpster-rental/bremond/, returned page not found. The booking price was not copied onto Bremond.
+- Bin There Dump That Aggieland homepage, https://www.bintheredumpthat.com/aggieland-dumpster-rentals/: curl returned HTTP 403. A web fetch of the same URL returned the page. It does not name Bremond.
+- BVR residential and commercial pages do not name Bremond. The Bremond URL, https://www.bvrwasteandrecycling.com/bremond, returned page not found.
+- Aggieland FAQ, https://aggielanddumpsters.com/faqs/: still serves Brazos, Grimes, and Robertson counties. It does not name Bremond. A county is not stored as the city. The price file stays 2026-12-21.
+- BCS terms, https://bcsjunkremoval.com/terms-conditions: still names College Station, Bryan, Navasota, Brenham, Caldwell, Somerville, and Iola. It does not name Bremond. The dumpster price file moved to 2026-12-22 on this recheck.
+- Pronto Services residential page does not name Bremond. The price file stays 2026-12-21.
+- Only 1 Rentals names Grimes and surrounding counties. It does not name Bremond. A county is not stored as the city. The price file moved to 2026-12-22 on this recheck.
+- Texas Disposal Systems, https://www.texasdisposal.com/roll-off-dumpster-rental-college-station/: curl returned HTTP 403. A web fetch of the same URL returned the page. It does not name Bremond. The price file stays 2026-12-20.
