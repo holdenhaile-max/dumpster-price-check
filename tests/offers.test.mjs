@@ -76,6 +76,11 @@ const recheckedOnDec22 = new Set([
   "texas-commercial-waste",
   "bcs-junk-removal",
 ]);
+const recheckedOnDec23 = new Set([
+  "rocking-h-dumpsters",
+  "bin-there-dump-that-aggieland",
+  "bvr-waste-and-recycling",
+]);
 
 test("excluded companies are not in the price files", () => {
   const blob = JSON.stringify(companies);
@@ -117,6 +122,7 @@ test("every published dollar amount is one of the checked prices", () => {
     if (recheckedOnDec20.has(company.id)) expectedChecked = "2026-12-20";
     if (recheckedOnDec21.has(company.id)) expectedChecked = "2026-12-21";
     if (recheckedOnDec22.has(company.id)) expectedChecked = "2026-12-22";
+    if (recheckedOnDec23.has(company.id)) expectedChecked = "2026-12-23";
     assert.equal(company.data.checked, expectedChecked);
     for (const offer of company.data.offers) {
       assert.equal(offer.checked, expectedChecked);
@@ -629,8 +635,8 @@ test("Rocking H prices come from its item pages and do not pick a landfill rate"
   const company = companies.find((item) => item.id === "rocking-h-dumpsters");
   assert.equal(company.data.name, "Rocking H Dumpsters");
   assert.equal(company.data.phone, "979-398-2755");
-  assert.deepEqual(company.data.cities, ["college-station", "bryan", "iola", "hearne", "madisonville", "franklin", "calvert", "bremond"]);
-  assert.equal(company.data.checked, "2026-12-19");
+  assert.deepEqual(company.data.cities, ["college-station", "bryan", "iola", "hearne", "madisonville", "franklin", "calvert", "bremond", "kurten"]);
+  assert.equal(company.data.checked, "2026-12-23");
   assert.equal(company.data.address, "12098 FM 1940, Franklin, TX 77856");
   assert.deepEqual(
     company.data.offers.map((offer) => [
@@ -705,7 +711,7 @@ test("Iola lists only companies whose own pages name the town", async () => {
   assert.equal(city.name, "Iola");
   assert.equal(city.order, 3);
   assert.match(city.summary, /\$295/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -784,7 +790,7 @@ test("Navasota lists only companies whose own pages name the town", async () => 
   assert.equal(city.order, 4);
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 20, 2026/);
   assert.match(city.summary, /Dec 21, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
@@ -852,7 +858,7 @@ test("Caldwell lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /Dec 21, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.match(city.summary, /Dec 20, 2026/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -891,7 +897,7 @@ test("Brenham lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$420/);
   assert.match(city.summary, /Dec 21, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -1305,7 +1311,7 @@ test("the Dec 10 recheck kept the same prices and the size ranking uses publishe
     [125, null, 10, 650, 325, 385, null],
   );
   const rocking = companies.find((company) => company.id === "rocking-h-dumpsters");
-  assert.equal(rocking.data.checked, "2026-12-19");
+  assert.equal(rocking.data.checked, "2026-12-23");
   const guide = await readFile(
     path.resolve("src/content/guides/cheapest-dumpster-by-size-brazos-valley.mdx"),
     "utf8",
@@ -1508,7 +1514,7 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.equal(city.order, 7);
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.match(city.summary, /Dec 21, 2026/);
   assert.equal(city.faqs.length >= 4, true);
@@ -1543,14 +1549,14 @@ test("Hearne lists only companies whose own pages name the town", async () => {
   assert.equal(aggieland.data.cities.includes("hearne"), false);
   assert.equal(pronto.data.cities.includes("hearne"), false);
   assert.equal(only.data.cities.includes("hearne"), false);
-  assert.equal(bvr.data.checked, "2026-12-20");
+  assert.equal(bvr.data.checked, "2026-12-23");
   assert.equal(only.data.checked, "2026-12-22");
   const tcw = companies.find((company) => company.id === "texas-commercial-waste");
   assert.equal(tcw.data.checked, "2026-12-22");
   for (const offer of bvr.data.offers) {
     assert.equal(offer.price, null);
     assert.equal(offer.status, "quote");
-    assert.equal(offer.checked, "2026-12-20");
+    assert.equal(offer.checked, "2026-12-23");
   }
   for (const offer of [...tcw.data.offers, ...only.data.offers]) {
     assert.equal(offer.price, null);
@@ -1571,7 +1577,7 @@ test("Madisonville lists only companies whose own pages name the town", async ()
   assert.equal(city.order, 8);
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.match(city.summary, /Dec 21, 2026/);
   assert.equal(city.faqs.length >= 4, true);
@@ -1609,9 +1615,9 @@ test("Madisonville lists only companies whose own pages name the town", async ()
   assert.equal(only.data.cities.includes("madisonville"), false);
   assert.equal(bin.data.cities.includes("madisonville"), false);
   assert.equal(aggieland.data.checked, "2026-12-21");
-  assert.equal(bin.data.checked, "2026-12-19");
+  assert.equal(bin.data.checked, "2026-12-23");
   for (const offer of aggieland.data.offers) assert.equal(offer.checked, "2026-12-21");
-  for (const offer of bin.data.offers) assert.equal(offer.checked, "2026-12-19");
+  for (const offer of bin.data.offers) assert.equal(offer.checked, "2026-12-23");
   const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
   const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
   assert.match(header, /\/cities\/madisonville/);
@@ -1842,9 +1848,8 @@ test("Somerville lists only companies whose own pages name the town", async () =
   assert.equal(city.order, 9);
   assert.match(city.summary, /\$380/);
   assert.match(city.summary, /\$420/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
-  assert.match(city.summary, /Dec 20, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "bcs-junk-removal",
@@ -1889,8 +1894,8 @@ test("Somerville lists only companies whose own pages name the town", async () =
 test("the Dec 19 recheck kept the same prices and moved only the dumpster dates", () => {
   for (const id of recheckedOnDec19) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-12-19");
-    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-19");
+    assert.equal(company.data.checked, "2026-12-23");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-23");
   }
   const bin = companies.find((company) => company.id === "bin-there-dump-that-aggieland");
   for (const offer of bin.data.offers) {
@@ -1920,7 +1925,7 @@ test("Franklin lists only companies whose own pages name the town", async () => 
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 20, 2026/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.match(city.summary, /Dec 21, 2026/);
   assert.equal(city.faqs.length >= 4, true);
@@ -1970,8 +1975,9 @@ test("Franklin lists only companies whose own pages name the town", async () => 
 test("the Dec 20 recheck kept the same prices and moved only the checked dates", () => {
   for (const id of recheckedOnDec20) {
     const company = companies.find((item) => item.id === id);
-    assert.equal(company.data.checked, "2026-12-20");
-    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-20");
+    const expected = id === "bvr-waste-and-recycling" ? "2026-12-23" : "2026-12-20";
+    assert.equal(company.data.checked, expected);
+    for (const offer of company.data.offers) assert.equal(offer.checked, expected);
   }
   const falcon = companies.find((company) => company.id === "waste-falcon");
   assert.deepEqual(
@@ -2003,7 +2009,7 @@ test("Calvert lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 21, 2026/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.match(city.summary, /Dec 22, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
@@ -2085,7 +2091,7 @@ test("Bremond lists only companies whose own pages name the town", async () => {
   assert.match(city.summary, /\$295/);
   assert.match(city.summary, /\$595/);
   assert.match(city.summary, /Dec 22, 2026/);
-  assert.match(city.summary, /Dec 19, 2026/);
+  assert.match(city.summary, /Dec 23, 2026/);
   assert.equal(city.faqs.length >= 4, true);
   const named = new Set([
     "rocking-h-dumpsters",
@@ -2159,4 +2165,85 @@ test("the Dec 22 recheck kept the same prices and moved only the dumpster dates"
     ],
   );
   assert.equal(bcs.data.junkRemoval.checked, "2026-12-16");
+});
+
+test("Kurten lists only companies whose own pages name the town", async () => {
+  const city = JSON.parse(await readFile(path.resolve("src/data/cities/kurten.json"), "utf8"));
+  assert.equal(city.name, "Kurten");
+  assert.equal(city.order, 13);
+  assert.match(city.summary, /\$295/);
+  assert.match(city.summary, /\$595/);
+  assert.match(city.summary, /Dec 23, 2026/);
+  assert.match(city.summary, /Dec 22, 2026/);
+  assert.match(city.summary, /Dec 20, 2026/);
+  assert.equal(city.faqs.length >= 4, true);
+  const named = new Set([
+    "rocking-h-dumpsters",
+    "bin-there-dump-that-aggieland",
+    "texas-commercial-waste",
+    "texas-disposal-systems",
+  ]);
+  for (const company of companies) {
+    const serves = company.data.cities.includes("kurten");
+    assert.equal(serves, named.has(company.id), company.id);
+  }
+  const rows = selectOffers(companies, { city: "kurten", pricedOnly: true, product: "rental" });
+  assert.deepEqual(
+    rows.map((row) => [row.companyId, row.offer.price]).sort((a, b) => a[1] - b[1]),
+    [
+      ["rocking-h-dumpsters", 295],
+      ["rocking-h-dumpsters", 395],
+      ["rocking-h-dumpsters", 495],
+      ["rocking-h-dumpsters", 595],
+    ],
+  );
+  const bcs = companies.find((company) => company.id === "bcs-junk-removal");
+  const bvr = companies.find((company) => company.id === "bvr-waste-and-recycling");
+  const falcon = companies.find((company) => company.id === "waste-falcon");
+  const aggieland = companies.find((company) => company.id === "aggieland-dumpster-rentals");
+  const pronto = companies.find((company) => company.id === "pronto-services");
+  const only = companies.find((company) => company.id === "only-1-rentals");
+  const cti = companies.find((company) => company.id === "cti-response");
+  assert.equal(bcs.data.cities.includes("kurten"), false);
+  assert.equal(bvr.data.cities.includes("kurten"), false);
+  assert.equal(falcon.data.cities.includes("kurten"), false);
+  assert.equal(aggieland.data.cities.includes("kurten"), false);
+  assert.equal(pronto.data.cities.includes("kurten"), false);
+  assert.equal(only.data.cities.includes("kurten"), false);
+  assert.equal(cti.data.cities.includes("kurten"), false);
+  const header = await readFile(path.resolve("src/components/Header.astro"), "utf8");
+  const footer = await readFile(path.resolve("src/components/Footer.astro"), "utf8");
+  assert.match(header, /\/cities\/kurten/);
+  assert.match(footer, /\/cities\/kurten/);
+  const blob = JSON.stringify(city);
+  assert.equal(blob.includes("\u2014") || blob.includes("\u2013"), false);
+});
+
+test("the Dec 23 recheck kept the same prices and moved only the checked dates", () => {
+  for (const id of recheckedOnDec23) {
+    const company = companies.find((item) => item.id === id);
+    assert.equal(company.data.checked, "2026-12-23");
+    for (const offer of company.data.offers) assert.equal(offer.checked, "2026-12-23");
+  }
+  const bin = companies.find((company) => company.id === "bin-there-dump-that-aggieland");
+  for (const offer of bin.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  assert.equal(bin.data.cities.includes("kurten"), true);
+  const rocking = companies.find((company) => company.id === "rocking-h-dumpsters");
+  assert.deepEqual(
+    rocking.data.offers.map((offer) => offer.price),
+    [295, 395, 495, 595],
+  );
+  assert.equal(rocking.data.cities.includes("kurten"), true);
+  const bvr = companies.find((company) => company.id === "bvr-waste-and-recycling");
+  for (const offer of bvr.data.offers) {
+    assert.equal(offer.price, null);
+    assert.equal(offer.status, "quote");
+  }
+  const tcw = companies.find((company) => company.id === "texas-commercial-waste");
+  assert.equal(tcw.data.cities.includes("kurten"), true);
+  const tds = companies.find((company) => company.id === "texas-disposal-systems");
+  assert.equal(tds.data.cities.includes("kurten"), true);
 });
