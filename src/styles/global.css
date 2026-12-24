@@ -136,6 +136,7 @@ img {
 .site-menu {
   display: none;
   gap: 0.35rem 1rem;
+  flex-wrap: wrap;
 }
 
 .site-menu.is-open {
@@ -156,6 +157,7 @@ img {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.98rem;
+  white-space: nowrap;
 }
 
 .site-menu a[aria-current="page"] {
@@ -174,7 +176,11 @@ img {
     display: flex;
     position: static;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 28rem;
+    min-width: 0;
     padding: 0;
     background: transparent;
     border: 0;
