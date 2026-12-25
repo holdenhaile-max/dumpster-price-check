@@ -53,6 +53,7 @@ const required = [
   path.join("cities", "bremond", "index.html"),
   path.join("cities", "kurten", "index.html"),
   path.join("cities", "centerville", "index.html"),
+  path.join("cities", "bedias", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
   largeSizes,
   week,
@@ -88,8 +89,8 @@ for (const rel of required) {
     if (!html.includes("Dec 7, 2026") || !html.includes('datetime="2026-12-24"')) {
       problems.push(`${rel} is missing the Dec 24 checked date`);
     }
-    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-22"')) {
-      problems.push(`${rel} is missing the Dec 22 checked date`);
+    if (!html.includes("Dec 6, 2026") || !html.includes('datetime="2026-12-25"')) {
+      problems.push(`${rel} is missing the Dec 25 checked date`);
     }
     continue;
   }
@@ -165,6 +166,7 @@ for (const rel of required) {
     ["Dec 22, 2026", "2026-12-22"],
     ["Dec 23, 2026", "2026-12-23"],
     ["Dec 24, 2026", "2026-12-24"],
+    ["Dec 25, 2026", "2026-12-25"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -258,8 +260,11 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
 
 for (const id of ["bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-22"')) {
-    problems.push(`${id} is missing the Dec 22 checked date`);
+  if (!html.includes('datetime="2026-12-25"')) {
+    problems.push(`${id} is missing the Dec 25 checked date`);
+  }
+  if (html.includes('datetime="2026-12-22"')) {
+    problems.push(`${id} still shows the Dec 22 dumpster checked date`);
   }
   if (html.includes('datetime="2026-12-19"')) {
     problems.push(`${id} still shows the Dec 19 dumpster checked date`);
@@ -459,8 +464,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["cti-response", "pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-21"')) {
-    problems.push(`${id} is missing the Dec 21 checked date`);
+  if (!html.includes('datetime="2026-12-25"')) {
+    problems.push(`${id} is missing the Dec 25 checked date`);
+  }
+  if (html.includes('datetime="2026-12-21"')) {
+    problems.push(`${id} still shows the Dec 21 checked date`);
   }
   if (html.includes('datetime="2026-12-17"')) {
     problems.push(`${id} still shows the Dec 17 checked date`);
@@ -696,6 +704,9 @@ if (!sitemap.includes("/cities/kurten/")) {
 if (!sitemap.includes("/cities/centerville/")) {
   problems.push("Sitemap is missing the Centerville city page");
 }
+if (!sitemap.includes("/cities/bedias/")) {
+  problems.push("Sitemap is missing the Bedias city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -727,7 +738,7 @@ for (const phrase of [
   "select areas",
   "Dec 24, 2026",
   "Dec 22, 2026",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
@@ -746,7 +757,7 @@ for (const phrase of [
   "$60 per ton",
   "Call for quote",
   "select areas",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "Dec 22, 2026",
   "Dec 24, 2026",
   "Texas Commercial Waste",
@@ -774,7 +785,7 @@ for (const phrase of [
   "$420",
   "$60 per ton",
   "Call for quote",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "Dec 19, 2026",
   "Dec 22, 2026",
   "Dec 20, 2026",
@@ -809,7 +820,7 @@ for (const phrase of [
   "Call for quote",
   "Dec 14, 2026",
   "Dec 19, 2026",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "Dec 22, 2026",
   "Rocking H Dumpsters",
   "CTI Response",
@@ -842,7 +853,7 @@ for (const phrase of [
   "Call for quote",
   "Dec 19, 2026",
   "Dec 22, 2026",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "Rocking H Dumpsters",
   "CTI Response",
   "Texas Commercial Waste",
@@ -1211,7 +1222,7 @@ for (const phrase of [
   "Dec 16, 2026",
   "Dec 15, 2026",
   'datetime="2026-12-22"',
-  'datetime="2026-12-21"',
+  'datetime="2026-12-25"',
   'datetime="2026-12-24"',
   'datetime="2026-12-23"',
 ]) {
@@ -1275,7 +1286,7 @@ for (const phrase of [
   "Dec 20, 2026",
   "Dec 23, 2026",
   "Dec 22, 2026",
-  "Dec 21, 2026",
+  "Dec 25, 2026",
   "Rocking H Dumpsters",
   "CTI Response",
   "Texas Commercial Waste",
@@ -1427,6 +1438,39 @@ if (
   centervilleHtml.includes("CTI Response</a>")
 ) {
   problems.push("Centerville page lists a company that does not name the city");
+}
+
+const bediasHtml = must(path.join("cities", "bedias", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Bedias",
+  "$295",
+  "$395",
+  "$495",
+  "$595",
+  "Call for quote",
+  "Dec 25, 2026",
+  "Dec 23, 2026",
+  "Dec 22, 2026",
+  "Rocking H Dumpsters",
+  "Texas Commercial Waste",
+  "BVR Waste and Recycling",
+]) {
+  if (!bediasHtml.includes(phrase)) problems.push(`Bedias page is missing ${phrase}`);
+}
+if (bediasHtml.includes("\u2014") || bediasHtml.includes("\u2013")) {
+  problems.push("Bedias page contains a dash that is not a hyphen");
+}
+if (
+  bediasHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  bediasHtml.includes("BCS Junk Removal</a>") ||
+  bediasHtml.includes("Waste Falcon</a>") ||
+  bediasHtml.includes("Pronto Services</a>") ||
+  bediasHtml.includes("Only 1 Rentals</a>") ||
+  bediasHtml.includes("Bin There Dump That Aggieland</a>") ||
+  bediasHtml.includes("Texas Disposal Systems</a>") ||
+  bediasHtml.includes("CTI Response</a>")
+) {
+  problems.push("Bedias page lists a company that does not name the city");
 }
 
 if (problems.length) {
