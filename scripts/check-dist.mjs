@@ -59,6 +59,7 @@ const required = [
   path.join("cities", "wheelock", "index.html"),
   path.join("cities", "wixon-valley", "index.html"),
   path.join("cities", "jewett", "index.html"),
+  path.join("cities", "north-zulch", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
   largeSizes,
   week,
@@ -177,6 +178,7 @@ for (const rel of required) {
     ["Dec 28, 2026", "2026-12-28"],
     ["Dec 29, 2026", "2026-12-29"],
     ["Dec 30, 2026", "2026-12-30"],
+    ["Dec 31, 2026", "2026-12-31"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -270,8 +272,11 @@ if (!materialsHtml.includes(`${normalized}/guides/what-can-you-put-in-a-dumpster
 
 for (const id of ["bcs-junk-removal"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-28"')) {
-    problems.push(`${id} is missing the Dec 28 checked date`);
+  if (!html.includes('datetime="2026-12-31"')) {
+    problems.push(`${id} is missing the Dec 31 checked date`);
+  }
+  if (html.includes('datetime="2026-12-28"')) {
+    problems.push(`${id} still shows the Dec 28 dumpster checked date`);
   }
   if (html.includes('datetime="2026-12-25"')) {
     problems.push(`${id} still shows the Dec 25 dumpster checked date`);
@@ -437,8 +442,11 @@ for (const phrase of ["20 cubic yard", "30 cubic yard", "40 cubic yard"]) {
   }
 }
 const bvrPage = must(path.join("companies", "bvr-waste-and-recycling", "index.html"));
-for (const phrase of ["14 yard", "6 pickup loads", "8 pickup loads", "14 pickup loads", "16 pickup loads", 'datetime="2026-12-27"', "Call for quote"]) {
+for (const phrase of ["14 yard", "6 pickup loads", "8 pickup loads", "14 pickup loads", "16 pickup loads", 'datetime="2026-12-31"', "Call for quote"]) {
   if (!bvrPage.includes(phrase)) problems.push(`BVR page is missing ${phrase}`);
+}
+if (bvrPage.includes('datetime="2026-12-27"')) {
+  problems.push("bvr-waste-and-recycling still shows the Dec 27 checked date");
 }
 if (bvrPage.includes('datetime="2026-12-23"')) {
   problems.push("bvr-waste-and-recycling still shows the Dec 23 checked date");
@@ -468,8 +476,11 @@ if (/\bft\b|feet|foot/i.test(tdsPage.match(/22L x 8W x 3\.5H[\s\S]{0,80}/)?.[0] 
 
 for (const id of ["bin-there-dump-that-aggieland"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-27"')) {
-    problems.push(`${id} is missing the Dec 27 checked date`);
+  if (!html.includes('datetime="2026-12-31"')) {
+    problems.push(`${id} is missing the Dec 31 checked date`);
+  }
+  if (html.includes('datetime="2026-12-27"')) {
+    problems.push(`${id} still shows the Dec 27 checked date`);
   }
   if (html.includes('datetime="2026-12-23"')) {
     problems.push(`${id} still shows the Dec 23 checked date`);
@@ -536,8 +547,11 @@ for (const id of ["cti-response", "pronto-services"]) {
   }
 }
 const bcsPage = must(path.join("companies", "bcs-junk-removal", "index.html"));
-if (!bcsPage.includes("Dec 28, 2026")) {
-  problems.push("BCS junk removal summary is missing Dec 28, 2026");
+if (!bcsPage.includes("Dec 31, 2026")) {
+  problems.push("BCS junk removal summary is missing Dec 31, 2026");
+}
+if (bcsPage.includes("Dec 28, 2026")) {
+  problems.push("BCS junk removal summary still says Dec 28, 2026");
 }
 if (bcsPage.includes("Dec 16, 2026")) {
   problems.push("BCS junk removal summary still says Dec 16, 2026");
@@ -776,6 +790,9 @@ if (!sitemap.includes("/cities/wixon-valley/")) {
 }
 if (!sitemap.includes("/cities/jewett/")) {
   problems.push("Sitemap is missing the Jewett city page");
+}
+if (!sitemap.includes("/cities/north-zulch/")) {
+  problems.push("Sitemap is missing the North Zulch city page");
 }
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
@@ -1293,7 +1310,7 @@ for (const phrase of [
   "Dec 17, 2026",
   "Dec 16, 2026",
   "Dec 15, 2026",
-  'datetime="2026-12-27"',
+  'datetime="2026-12-31"',
   'datetime="2026-12-30"',
   'datetime="2026-12-29"',
   'datetime="2026-12-28"',
@@ -1323,7 +1340,7 @@ for (const phrase of [
   "$420",
   "$60 per ton",
   "Call for quote",
-  "Dec 27, 2026",
+  "Dec 31, 2026",
   "Dec 30, 2026",
   "BCS Junk Removal",
   "Bin There Dump That Aggieland",
@@ -1452,7 +1469,7 @@ for (const phrase of [
   "$495",
   "$595",
   "Call for quote",
-  "Dec 27, 2026",
+  "Dec 31, 2026",
   "Dec 26, 2026",
   "Dec 28, 2026",
   "Rocking H Dumpsters",
@@ -1518,7 +1535,7 @@ for (const phrase of [
   "$595",
   "Call for quote",
   "Dec 25, 2026",
-  "Dec 27, 2026",
+  "Dec 31, 2026",
   "Dec 30, 2026",
   "Rocking H Dumpsters",
   "Texas Commercial Waste",
@@ -1581,7 +1598,7 @@ for (const phrase of [
   "$495",
   "$595",
   "Dec 30, 2026",
-  "Dec 27, 2026",
+  "Dec 31, 2026",
   "Rocking H Dumpsters",
 ]) {
   if (!normangeeHtml.includes(phrase)) problems.push(`Normangee page is missing ${phrase}`);
@@ -1697,6 +1714,37 @@ if (
   jewettHtml.includes("CTI Response</a>")
 ) {
   problems.push("Jewett page lists a company that does not name the city");
+}
+
+const northZulchHtml = must(path.join("cities", "north-zulch", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in North Zulch",
+  "$295",
+  "$395",
+  "$495",
+  "$595",
+  "Dec 31, 2026",
+  "Dec 30, 2026",
+  "Rocking H Dumpsters",
+]) {
+  if (!northZulchHtml.includes(phrase)) problems.push(`North Zulch page is missing ${phrase}`);
+}
+if (northZulchHtml.includes("\u2014") || northZulchHtml.includes("\u2013")) {
+  problems.push("North Zulch page contains a dash that is not a hyphen");
+}
+if (
+  northZulchHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  northZulchHtml.includes("BCS Junk Removal</a>") ||
+  northZulchHtml.includes("Waste Falcon</a>") ||
+  northZulchHtml.includes("BVR Waste and Recycling</a>") ||
+  northZulchHtml.includes("Pronto Services</a>") ||
+  northZulchHtml.includes("Only 1 Rentals</a>") ||
+  northZulchHtml.includes("Bin There Dump That Aggieland</a>") ||
+  northZulchHtml.includes("Texas Disposal Systems</a>") ||
+  northZulchHtml.includes("CTI Response</a>") ||
+  northZulchHtml.includes("Texas Commercial Waste</a>")
+) {
+  problems.push("North Zulch page lists a company that does not name the city");
 }
 
 if (problems.length) {
