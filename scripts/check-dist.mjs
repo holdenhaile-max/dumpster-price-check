@@ -61,6 +61,7 @@ const required = [
   path.join("cities", "jewett", "index.html"),
   path.join("cities", "north-zulch", "index.html"),
   path.join("cities", "marquez", "index.html"),
+  path.join("cities", "leona", "index.html"),
   path.join("guides", "10-vs-15-vs-20-yard-dumpsters", "index.html"),
   largeSizes,
   week,
@@ -181,6 +182,7 @@ for (const rel of required) {
     ["Dec 30, 2026", "2026-12-30"],
     ["Dec 31, 2026", "2026-12-31"],
     ["Jan 1, 2027", "2027-01-01"],
+    ["Jan 2, 2027", "2027-01-02"],
   ].some(([label, iso]) => html.includes(label) && html.includes(`datetime="${iso}"`));
   if (rel !== about && !dated) {
     problems.push(`${rel} is missing a checked date`);
@@ -341,8 +343,11 @@ for (const id of ["bcs-junk-removal"]) {
 
 {
   const html = must(path.join("companies", "aggieland-dumpster-rentals", "index.html"));
-  if (!html.includes('datetime="2026-12-30"')) {
-    problems.push("aggieland-dumpster-rentals is missing the Dec 30 checked date");
+  if (!html.includes('datetime="2027-01-02"')) {
+    problems.push("aggieland-dumpster-rentals is missing the Jan 2 checked date");
+  }
+  if (html.includes('datetime="2026-12-30"')) {
+    problems.push("aggieland-dumpster-rentals still shows the Dec 30 checked date");
   }
   if (html.includes('datetime="2026-12-27"')) {
     problems.push("aggieland-dumpster-rentals still shows the Dec 27 checked date");
@@ -560,8 +565,11 @@ for (const id of ["bin-there-dump-that-aggieland"]) {
 }
 for (const id of ["pronto-services"]) {
   const html = must(path.join("companies", id, "index.html"));
-  if (!html.includes('datetime="2026-12-29"')) {
-    problems.push(`${id} is missing the Dec 29 checked date`);
+  if (!html.includes('datetime="2027-01-02"')) {
+    problems.push(`${id} is missing the Jan 2 checked date`);
+  }
+  if (html.includes('datetime="2026-12-29"')) {
+    problems.push(`${id} still shows the Dec 29 checked date`);
   }
   if (html.includes('datetime="2026-12-25"')) {
     problems.push(`${id} still shows the Dec 25 checked date`);
@@ -669,8 +677,11 @@ if (rocking.includes('datetime="2026-12-04"')) {
   problems.push("rocking-h-dumpsters still shows the Dec 4 checked date");
 }
 const only1 = must(path.join("companies", "only-1-rentals", "index.html"));
-for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2026-12-29"']) {
+for (const phrase of ["Call for quote", "4 tons included", "14 days", "936-825-2444", 'datetime="2027-01-02"']) {
   if (!only1.includes(phrase)) problems.push(`Only 1 Rentals page is missing ${phrase}`);
+}
+if (only1.includes('datetime="2026-12-29"')) {
+  problems.push("only-1-rentals still shows the Dec 29 checked date");
 }
 if (only1.includes('datetime="2026-12-26"')) {
   problems.push("only-1-rentals still shows the Dec 26 checked date");
@@ -845,6 +856,9 @@ if (!sitemap.includes("/cities/north-zulch/")) {
 if (!sitemap.includes("/cities/marquez/")) {
   problems.push("Sitemap is missing the Marquez city page");
 }
+if (!sitemap.includes("/cities/leona/")) {
+  problems.push("Sitemap is missing the Leona city page");
+}
 const iolaHtml = must(path.join("cities", "iola", "index.html"));
 for (const phrase of [
   "Dumpster rental prices in Iola",
@@ -875,8 +889,8 @@ for (const phrase of [
   "14 days",
   "select areas",
   "Jan 1, 2027",
+  "Jan 2, 2027",
   "Dec 30, 2026",
-  "Dec 29, 2026",
   "BVR Waste and Recycling",
 ]) {
   if (!navasotaHtml.includes(phrase)) problems.push(`Navasota page is missing ${phrase}`);
@@ -1363,7 +1377,7 @@ for (const phrase of [
   "Dec 15, 2026",
   'datetime="2026-12-31"',
   'datetime="2026-12-30"',
-  'datetime="2026-12-29"',
+  'datetime="2027-01-02"',
   'datetime="2027-01-01"',
 ]) {
   if (!askQuoteHtml.includes(phrase)) problems.push(`Call for quote page is missing ${phrase}`);
@@ -1829,6 +1843,38 @@ if (
   marquezHtml.includes("CTI Response</a>")
 ) {
   problems.push("Marquez page lists a company that does not name the city");
+}
+
+const leonaHtml = must(path.join("cities", "leona", "index.html"));
+for (const phrase of [
+  "Dumpster rental prices in Leona",
+  "$295",
+  "$395",
+  "$495",
+  "$595",
+  "Call for quote",
+  "Jan 2, 2027",
+  "Dec 30, 2026",
+  "Rocking H Dumpsters",
+  "Texas Commercial Waste",
+]) {
+  if (!leonaHtml.includes(phrase)) problems.push(`Leona page is missing ${phrase}`);
+}
+if (leonaHtml.includes("\u2014") || leonaHtml.includes("\u2013")) {
+  problems.push("Leona page contains a dash that is not a hyphen");
+}
+if (
+  leonaHtml.includes("Aggieland Dumpster Rentals</a>") ||
+  leonaHtml.includes("BCS Junk Removal</a>") ||
+  leonaHtml.includes("Waste Falcon</a>") ||
+  leonaHtml.includes("BVR Waste and Recycling</a>") ||
+  leonaHtml.includes("Pronto Services</a>") ||
+  leonaHtml.includes("Only 1 Rentals</a>") ||
+  leonaHtml.includes("Bin There Dump That Aggieland</a>") ||
+  leonaHtml.includes("Texas Disposal Systems</a>") ||
+  leonaHtml.includes("CTI Response</a>")
+) {
+  problems.push("Leona page lists a company that does not name the city");
 }
 
 if (problems.length) {
